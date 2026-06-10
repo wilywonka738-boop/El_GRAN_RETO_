@@ -1,0 +1,3113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🌸 Reto Fitness Pareja</title>
+
+<!-- ============================================================
+     FUENTES GOOGLE
+     Usamos fuentes que dan sensación de bullet journal / scrapbook
+     ============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@400;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================================================
+   VARIABLES — PALETA SCRAPBOOK PASTEL
+   ============================================================ */
+:root {
+  /* Colores principales */
+  --bg:         #f5f0eb;          /* Beige cálido */
+  --surface:    #faf7f3;          /* Blanco cálido */
+  --card:       #ffffff;
+  --card-alt:   #fdf8f5;
+
+  /* Pasteles */
+  --blue:       #b8d4e8;          /* Azul pastel dominante */
+  --blue-deep:  #7aaccc;
+  --blue-light: #ddeef7;
+  --teal:       #a8d5d1;          /* Celeste claro */
+  --green:      #b8dab5;          /* Verde pastel logros */
+  --green-deep: #6db86a;
+  --pink:       #f5c6d4;          /* Rosa pastel detalles */
+  --pink-deep:  #e88fa8;
+  --yellow:     #fde89a;          /* Amarillo suave celebraciones */
+  --yellow-deep:#f5c842;
+  --lavender:   #d4c5e8;
+  --peach:      #fdd9b5;
+
+  /* Texto */
+  --text:       #4a3f35;
+  --text-soft:  #7a6b60;
+  --text-light: #a89890;
+  --white:      #ffffff;
+
+  /* Bordes */
+  --border:     #e8ddd5;
+  --border-soft:#f0e8e0;
+
+  /* Sombras */
+  --shadow-sm:  0 2px 8px rgba(100,80,60,.08);
+  --shadow:     0 4px 20px rgba(100,80,60,.12);
+  --shadow-lg:  0 8px 32px rgba(100,80,60,.16);
+
+  /* Tipografía */
+  --font-main:  'Quicksand', 'Nunito', sans-serif;
+  --font-hand:  'Caveat', cursive;
+
+  /* Radio */
+  --radius:     16px;
+  --radius-sm:  10px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-main);
+  min-height:100vh;
+  overflow-x:hidden;
+  /* Textura de papel sutil */
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(184,212,232,.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(245,198,212,.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(168,213,209,.08) 0%, transparent 70%);
+}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--border-soft);}
+::-webkit-scrollbar-thumb{background:var(--blue-deep);border-radius:99px;}
+
+/* ============================================================
+   DECORACIONES SCRAPBOOK — SVG inline como elementos flotantes
+   ============================================================ */
+.deco-star{
+  position:absolute;pointer-events:none;opacity:.45;
+  font-size:1.2rem;animation:decoFloat 4s ease-in-out infinite;
+}
+.deco-heart{
+  position:absolute;pointer-events:none;opacity:.3;
+  font-size:1rem;animation:decoFloat 5s ease-in-out infinite reverse;
+}
+@keyframes decoFloat{0%,100%{transform:translateY(0) rotate(-5deg);}50%{transform:translateY(-8px) rotate(5deg);}}
+
+/* Cinta decorativa */
+.ribbon{
+  background:var(--blue);
+  color:var(--text);font-family:var(--font-hand);
+  font-size:1rem;font-weight:700;
+  padding:.25rem 1.5rem;
+  position:relative;
+  display:inline-block;
+  box-shadow:var(--shadow-sm);
+}
+.ribbon::before,.ribbon::after{
+  content:'';position:absolute;top:0;
+  border:12px solid transparent;
+}
+.ribbon::before{left:-12px;border-right-color:var(--blue);}
+.ribbon::after{right:-12px;border-left-color:var(--blue);}
+
+/* ============================================================
+   NAV SUPERIOR — estilo scrapbook con cinta
+   ============================================================ */
+#topnav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,240,235,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:2px dashed var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.6rem 1.25rem;
+  gap:.5rem;flex-wrap:wrap;
+  box-shadow:0 2px 12px rgba(100,80,60,.08);
+}
+#topnav h1{
+  font-family:var(--font-hand);
+  font-size:1.4rem;font-weight:700;
+  color:var(--blue-deep);
+  display:flex;align-items:center;gap:.4rem;
+}
+.nav-tabs{display:flex;gap:.25rem;flex-wrap:wrap;}
+.nav-tab{
+  background:transparent;
+  border:1.5px solid var(--border);
+  color:var(--text-soft);font-size:.72rem;font-weight:700;
+  padding:.3rem .65rem;border-radius:99px;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+  font-family:var(--font-main);
+}
+.nav-tab:hover{background:var(--blue-light);border-color:var(--blue-deep);color:var(--text);}
+.nav-tab.active{
+  background:var(--blue);
+  border-color:var(--blue-deep);
+  color:var(--text);
+  box-shadow:0 2px 8px rgba(122,172,204,.3);
+}
+
+/* Indicador de usuario */
+#user-indicator{
+  display:flex;align-items:center;gap:.4rem;
+  font-size:.72rem;font-weight:700;
+  color:var(--text-soft);
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:99px;padding:.25rem .7rem;
+  white-space:nowrap;
+}
+#user-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green-deep);
+  box-shadow:0 0 0 2px rgba(109,184,106,.3);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(109,184,106,.3);}50%{box-shadow:0 0 0 5px rgba(109,184,106,.15);}}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+.section{display:none;padding:1.25rem;max-width:1100px;margin:0 auto;}
+.section.active{display:block;animation:sectionIn .3s ease;}
+@keyframes sectionIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============================================================
+   TARJETAS ESTILO SCRAPBOOK
+   ============================================================ */
+.card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.card-paper{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  box-shadow:var(--shadow);
+  position:relative;
+  /* Efecto papel con sombra interna */
+  background-image:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 27px,
+    rgba(184,212,232,.12) 27px,
+    rgba(184,212,232,.12) 28px
+  );
+}
+
+/* Tarjeta tipo polaroid */
+.polaroid{
+  background:#fff;
+  padding:.5rem .5rem .8rem;
+  box-shadow:var(--shadow);
+  border-radius:4px;
+  transition:transform .2s;
+  position:relative;
+}
+.polaroid:hover{transform:rotate(-1deg) scale(1.03);}
+.polaroid img{width:100%;display:block;border-radius:2px;}
+.polaroid-caption{
+  font-family:var(--font-hand);
+  font-size:.95rem;text-align:center;
+  color:var(--text-soft);
+  margin-top:.35rem;
+  padding:0 .2rem;
+}
+
+/* Nota adhesiva */
+.sticky-note{
+  background:var(--yellow);
+  border-radius:4px;
+  padding:.75rem 1rem;
+  box-shadow:2px 3px 8px rgba(100,80,60,.15);
+  font-family:var(--font-hand);
+  font-size:1rem;
+  position:relative;
+  transform:rotate(-1deg);
+  transition:transform .2s;
+}
+.sticky-note:hover{transform:rotate(0deg) scale(1.02);}
+.sticky-note-pink{background:var(--pink);}
+.sticky-note-blue{background:var(--blue-light);}
+.sticky-note-green{background:var(--green);}
+
+/* ============================================================
+   ESTADÍSTICAS CARDS
+   ============================================================ */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.85rem;margin-bottom:1.25rem;}
+.stat-card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s;
+}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.stat-card .stat-icon{font-size:1.8rem;margin-bottom:.4rem;}
+.stat-card .stat-val{font-size:1.7rem;font-weight:900;color:var(--text);}
+.stat-card .stat-lbl{font-size:.68rem;color:var(--text-light);margin-top:.15rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+
+/* ============================================================
+   BARRA DE PROGRESO
+   ============================================================ */
+.progress-wrap{
+  background:var(--border-soft);
+  border-radius:99px;height:14px;
+  overflow:hidden;
+  border:1.5px solid var(--border);
+}
+.progress-bar{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue-deep),var(--teal));
+  transition:width .8s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.progress-bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+  animation:shimmer 2.5s infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+
+.progress-bar-green{background:linear-gradient(90deg,var(--green-deep),var(--teal));}
+.progress-bar-pink{background:linear-gradient(90deg,var(--pink-deep),var(--lavender));}
+.progress-bar-gold{background:linear-gradient(90deg,var(--yellow-deep),var(--peach));}
+
+/* ============================================================
+   TÍTULOS DE SECCIÓN
+   ============================================================ */
+.sec-title{
+  font-family:var(--font-hand);
+  font-size:1.6rem;font-weight:700;
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:.5rem;
+  color:var(--text);
+}
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--blue);color:var(--text);
+  font-size:.65rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;
+  font-family:var(--font-main);
+}
+
+/* ============================================================
+   CALENDARIO SCRAPBOOK
+   ============================================================ */
+#cal-header{
+  display:flex;align-items:center;
+  justify-content:space-between;margin-bottom:1rem;
+}
+#cal-month-label{
+  font-family:var(--font-hand);
+  font-size:1.4rem;font-weight:700;color:var(--blue-deep);
+}
+#cal-nav button{
+  background:var(--blue-light);border:1.5px solid var(--border);
+  color:var(--text);width:34px;height:34px;border-radius:50%;
+  cursor:pointer;font-size:1rem;transition:all .2s;font-weight:700;
+}
+#cal-nav button:hover{background:var(--blue);transform:scale(1.1);}
+#cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.cal-dow{
+  text-align:center;font-size:.65rem;font-weight:700;
+  color:var(--text-light);padding:.3rem 0;text-transform:uppercase;letter-spacing:.05em;
+}
+.cal-day{
+  aspect-ratio:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  border-radius:12px;cursor:pointer;
+  font-size:.82rem;font-weight:700;
+  border:2px solid transparent;
+  transition:all .2s;position:relative;
+  background:var(--surface);
+}
+.cal-day:hover{border-color:var(--blue-deep);transform:scale(1.08);z-index:2;}
+.cal-day.empty{visibility:hidden;}
+.cal-day.pending{background:var(--surface);color:var(--text-light);}
+.cal-day.done{
+  background:linear-gradient(135deg,rgba(184,218,181,.5),rgba(168,213,209,.3));
+  border-color:var(--green-deep);color:var(--green-deep);
+  box-shadow:0 2px 8px rgba(109,184,106,.2);
+}
+.cal-day.rest{background:var(--surface);color:var(--text-light);border-style:dashed;}
+.cal-day.today{
+  border-color:var(--pink-deep) !important;
+  box-shadow:0 0 0 3px rgba(232,143,168,.25);
+}
+.cal-day .dot-row{display:flex;gap:2px;position:absolute;bottom:3px;}
+.cal-dot{width:5px;height:5px;border-radius:50%;}
+.week-strip{
+  display:flex;gap:4px;align-items:center;
+  padding:.4rem .6rem;margin-bottom:.4rem;
+  background:var(--surface);border-radius:10px;
+  border:1px dashed var(--border);
+}
+.week-label{font-size:.65rem;color:var(--text-light);font-weight:700;min-width:55px;}
+.week-day-dot{
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;transition:transform .2s;
+}
+.week-day-done{background:var(--green);color:var(--green-deep);}
+.week-day-rest{background:var(--border-soft);color:var(--text-light);}
+.week-day-pending{background:var(--border-soft);color:var(--text-light);opacity:.5;}
+.week-goal{font-size:.68rem;font-weight:700;margin-left:auto;padding:.15rem .5rem;border-radius:99px;}
+.week-goal-ok{background:var(--green);color:var(--green-deep);}
+.week-goal-partial{background:var(--yellow);color:var(--text-soft);}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(74,63,53,.5);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:var(--card);
+  border:2px dashed var(--border);
+  border-radius:var(--radius);
+  width:100%;max-width:480px;
+  padding:1.5rem;
+  box-shadow:var(--shadow-lg);
+  animation:popIn .25s ease;
+  max-height:90vh;overflow-y:auto;
+  position:relative;
+}
+/* Cinta decorativa en modal */
+.modal-box::before{
+  content:'✂ ─ ─ ─ ─ ─';
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  font-size:.6rem;color:var(--text-light);background:var(--card);
+  padding:0 .5rem;
+}
+@keyframes popIn{from{transform:scale(.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-title{
+  font-family:var(--font-hand);
+  font-size:1.3rem;font-weight:700;
+  margin-bottom:1rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.modal-close{
+  background:var(--border-soft);border:1.5px solid var(--border);
+  color:var(--text-soft);width:30px;height:30px;border-radius:50%;
+  cursor:pointer;font-size:.9rem;transition:all .2s;
+}
+.modal-close:hover{background:var(--pink);border-color:var(--pink-deep);}
+
+/* ============================================================
+   FORMULARIOS
+   ============================================================ */
+label{
+  display:block;font-size:.78rem;color:var(--text-soft);
+  margin-bottom:.3rem;margin-top:.75rem;font-weight:700;
+}
+input[type=text],input[type=number],textarea,select{
+  width:100%;background:var(--surface);
+  border:1.5px solid var(--border);
+  color:var(--text);border-radius:10px;
+  padding:.55rem .85rem;font-size:.88rem;
+  font-family:var(--font-main);transition:border-color .2s;
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;border-color:var(--blue-deep);
+  box-shadow:0 0 0 3px rgba(122,172,204,.2);
+}
+textarea{resize:vertical;min-height:80px;}
+.check-row{display:flex;align-items:center;gap:.65rem;margin-top:.75rem;}
+.check-row input[type=checkbox]{
+  width:18px;height:18px;cursor:pointer;accent-color:var(--blue-deep);
+}
+.check-row label{margin:0;color:var(--text);font-size:.9rem;}
+
+/* ============================================================
+   BOTONES SCRAPBOOK
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--blue);color:var(--text);
+  border:1.5px solid var(--blue-deep);
+  border-radius:99px;padding:.55rem 1.15rem;
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+  font-family:var(--font-main);
+  box-shadow:0 2px 8px rgba(122,172,204,.25);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(122,172,204,.4);filter:brightness(1.05);}
+.btn:active{transform:translateY(0);}
+.btn-sm{padding:.35rem .8rem;font-size:.78rem;}
+.btn-ghost{background:var(--surface);color:var(--text-soft);border-color:var(--border);box-shadow:none;}
+.btn-ghost:hover{background:var(--border-soft);border-color:var(--text-light);}
+.btn-danger{background:var(--pink);color:var(--text);border-color:var(--pink-deep);}
+.btn-danger:hover{background:var(--pink-deep);color:#fff;}
+.btn-success{background:var(--green);color:var(--text);border-color:var(--green-deep);}
+.btn-success:hover{background:var(--green-deep);color:#fff;}
+.btn-gold{background:var(--yellow);color:var(--text);border-color:var(--yellow-deep);}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem;}
+
+/* BOTÓN PRINCIPAL — "Registrar hoy" */
+#btn-register-today{
+  background:linear-gradient(135deg,var(--blue-deep),var(--teal));
+  color:#fff;
+  border:none;
+  border-radius:var(--radius);
+  padding:1rem 2rem;
+  font-size:1.1rem;font-weight:800;
+  cursor:pointer;
+  width:100%;
+  margin:.75rem 0;
+  box-shadow:0 6px 24px rgba(122,172,204,.5);
+  font-family:var(--font-main);
+  transition:all .25s;
+  position:relative;overflow:hidden;
+  letter-spacing:.03em;
+}
+#btn-register-today::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+  transform:translateX(-100%);transition:transform .5s;
+}
+#btn-register-today:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 32px rgba(122,172,204,.6);
+}
+#btn-register-today:hover::before{transform:translateX(100%);}
+#btn-register-today:active{transform:translateY(-1px);}
+
+/* ============================================================
+   LOGROS — ESTILO TARJETA SCRAPBOOK
+   ============================================================ */
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.85rem;}
+.achievement{
+  background:var(--card);
+  border:2px dashed var(--border);
+  border-radius:var(--radius);
+  padding:.9rem .7rem;
+  text-align:center;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.achievement.unlocked{
+  border:2px solid var(--yellow-deep);
+  background:linear-gradient(135deg,rgba(253,232,154,.2),rgba(253,217,181,.2));
+  box-shadow:0 4px 16px rgba(245,200,66,.2);
+}
+.achievement.unlocked::after{
+  content:'★';
+  position:absolute;top:4px;right:6px;
+  font-size:.7rem;color:var(--yellow-deep);
+}
+.achievement .ach-icon{font-size:2.2rem;margin-bottom:.4rem;filter:grayscale(1);opacity:.3;transition:all .4s;}
+.achievement.unlocked .ach-icon{filter:none;opacity:1;animation:achPop .4s ease;}
+@keyframes achPop{0%{transform:scale(.5);}60%{transform:scale(1.2);}100%{transform:scale(1);}}
+.achievement .ach-name{font-size:.72rem;font-weight:700;color:var(--text-light);}
+.achievement.unlocked .ach-name{color:var(--text);}
+.achievement .ach-desc{font-size:.63rem;color:var(--text-light);margin-top:.2rem;line-height:1.3;}
+.achievement .ach-quote{font-size:.62rem;font-family:var(--font-hand);color:var(--text-soft);margin-top:.3rem;font-style:italic;}
+
+/* ============================================================
+   MENSAJES DEL JUEZ SUPREMO — NOTAS ADHESIVAS
+   ============================================================ */
+.msg-card{
+  background:var(--yellow);
+  border-radius:4px;
+  padding:.85rem 1rem;margin-bottom:.75rem;
+  display:flex;align-items:flex-start;gap:.75rem;
+  box-shadow:2px 3px 10px rgba(100,80,60,.12);
+  transform:rotate(-0.5deg);
+  transition:all .2s;
+  position:relative;
+}
+.msg-card:nth-child(even){transform:rotate(0.5deg);background:var(--pink);}
+.msg-card:nth-child(3n){background:var(--blue-light);}
+.msg-card:hover{transform:rotate(0deg) scale(1.01);z-index:2;}
+.msg-card.pinned{
+  background:var(--yellow);
+  transform:rotate(0deg);
+  border-top:3px solid var(--yellow-deep);
+  box-shadow:3px 4px 14px rgba(100,80,60,.2);
+}
+.msg-text{flex:1;font-family:var(--font-hand);font-size:1.05rem;color:var(--text);}
+.msg-actions{display:flex;gap:.3rem;flex-shrink:0;}
+
+/* ============================================================
+   GALERÍA — POLAROIDS
+   ============================================================ */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:1.25rem;
+  padding:.5rem;
+}
+
+/* ============================================================
+   MASCOTA EVOLUTIVA
+   ============================================================ */
+#pet-container{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:1.5rem;
+  background:radial-gradient(ellipse at center,rgba(184,212,232,.2),transparent 70%);
+  border-radius:var(--radius);
+  min-height:140px;
+}
+#pet-emoji{
+  font-size:5rem;
+  animation:petFloat 3s ease-in-out infinite;
+  filter:drop-shadow(0 8px 16px rgba(100,80,60,.15));
+}
+@keyframes petFloat{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-12px) rotate(3deg);}}
+#pet-name{font-family:var(--font-hand);font-size:1.3rem;font-weight:700;margin-top:.5rem;color:var(--blue-deep);}
+#pet-status{font-size:.78rem;color:var(--text-light);margin-top:.2rem;text-align:center;font-weight:600;}
+
+/* Evolución: efecto sparkle al cambiar */
+.pet-evolve{animation:petEvolve .6s ease !important;}
+@keyframes petEvolve{
+  0%{transform:scale(.5) rotate(-10deg);opacity:0;}
+  50%{transform:scale(1.3) rotate(5deg);opacity:1;}
+  100%{transform:scale(1) rotate(0deg);}
+}
+
+/* ============================================================
+   BANNER DEL JUEZ SUPREMO
+   ============================================================ */
+#moto-banner{
+  background:var(--blue-light);
+  border:2px dashed var(--blue-deep);
+  border-radius:var(--radius);
+  padding:1rem 1.25rem;
+  margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:.85rem;
+  animation:fadeSlide .5s ease;
+  box-shadow:var(--shadow-sm);
+  position:relative;overflow:hidden;
+}
+#moto-banner::before{
+  content:'📌';position:absolute;top:-6px;right:12px;
+  font-size:1.2rem;transform:rotate(15deg);
+}
+#moto-banner-icon{font-size:1.5rem;}
+#moto-text{
+  font-family:var(--font-hand);
+  font-size:1.1rem;font-weight:700;color:var(--text);
+}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============================================================
+   PREMIO FINAL
+   ============================================================ */
+#prize-card{
+  text-align:center;padding:2.5rem 1.5rem;
+  background:var(--card);
+  border:2px dashed var(--border);
+  border-radius:var(--radius);
+  position:relative;overflow:hidden;
+  transition:all .5s;
+}
+#prize-card.unlocked{
+  border:3px solid var(--yellow-deep);
+  background:linear-gradient(135deg,
+    rgba(253,232,154,.3),rgba(253,217,181,.3),rgba(245,198,212,.2));
+  box-shadow:0 8px 40px rgba(245,200,66,.3);
+}
+#confetti-container{position:fixed;inset:0;pointer-events:none;z-index:999;}
+
+/* ============================================================
+   TOAST SCRAPBOOK
+   ============================================================ */
+#toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;
+  background:var(--card);
+  border:2px solid var(--blue-deep);
+  border-radius:12px;
+  padding:.7rem 1.1rem;
+  font-size:.85rem;font-weight:700;
+  box-shadow:var(--shadow);
+  transform:translateY(80px);opacity:0;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+  font-family:var(--font-main);
+}
+#toast.show{transform:translateY(0);opacity:1;}
+
+/* ============================================================
+   AUTH SCREEN
+   ============================================================ */
+#auth-screen{
+  position:fixed;inset:0;z-index:1000;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(184,212,232,.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(245,198,212,.2) 0%, transparent 50%);
+}
+#auth-box{
+  background:var(--card);
+  border:2px dashed var(--border);
+  border-radius:var(--radius);
+  padding:2rem;width:100%;max-width:380px;
+  box-shadow:var(--shadow-lg);
+  text-align:center;
+}
+#auth-box h2{font-family:var(--font-hand);font-size:2rem;color:var(--blue-deep);margin-bottom:.5rem;}
+#auth-box p{font-size:.88rem;color:var(--text-soft);margin-bottom:1.5rem;}
+.auth-tab-row{display:flex;gap:.5rem;margin-bottom:1rem;}
+.auth-tab{flex:1;padding:.45rem;border-radius:99px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;font-weight:700;font-size:.8rem;transition:all .2s;font-family:var(--font-main);}
+.auth-tab.active{background:var(--blue);border-color:var(--blue-deep);}
+#auth-error{color:var(--pink-deep);font-size:.8rem;margin-top:.5rem;min-height:1rem;}
+.auth-decor{font-size:3rem;margin-bottom:.75rem;animation:petFloat 3s ease-in-out infinite;}
+
+/* ============================================================
+   SINCRONIZACIÓN INDICATOR
+   ============================================================ */
+#sync-indicator{
+  display:flex;align-items:center;gap:.35rem;
+  font-size:.68rem;color:var(--text-light);font-weight:700;
+}
+.sync-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green-deep);
+}
+.sync-dot.syncing{background:var(--yellow-deep);animation:pulse 1s infinite;}
+.sync-dot.error{background:var(--pink-deep);}
+
+/* ============================================================
+   CONFIGURACIÓN / AJUSTES
+   ============================================================ */
+.settings-section{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  margin-bottom:1rem;
+  box-shadow:var(--shadow-sm);
+}
+.settings-section-title{
+  font-family:var(--font-hand);
+  font-size:1.1rem;font-weight:700;
+  margin-bottom:.75rem;
+  color:var(--blue-deep);
+  display:flex;align-items:center;gap:.4rem;
+}
+
+/* ============================================================
+   ADMIN BADGE
+   ============================================================ */
+.admin-only{
+  border-left:3px solid var(--blue-deep);
+  padding-left:.75rem;
+}
+.admin-badge{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:var(--blue-light);color:var(--blue-deep);
+  font-size:.68rem;font-weight:700;
+  border-radius:99px;padding:.15rem .5rem;
+}
+
+/* ============================================================
+   ANIMACIÓN CELEBRACIÓN LOGRO
+   ============================================================ */
+#achievement-popup{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%);
+  z-index:600;
+  background:var(--card);
+  border:2px solid var(--yellow-deep);
+  border-radius:var(--radius);
+  padding:1rem 1.5rem;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  display:none;
+  animation:achieveIn .5s cubic-bezier(.34,1.56,.64,1);
+  min-width:220px;
+}
+@keyframes achieveIn{from{transform:translateX(-50%) scale(.5) translateY(-20px);opacity:0;}to{transform:translateX(-50%) scale(1) translateY(0);opacity:1;}}
+#achievement-popup .ach-pop-icon{font-size:3rem;}
+#achievement-popup .ach-pop-name{font-family:var(--font-hand);font-size:1.3rem;font-weight:700;color:var(--text);}
+#achievement-popup .ach-pop-label{font-size:.75rem;color:var(--text-light);font-weight:700;}
+
+/* ============================================================
+   SEMANA COMPLETADA — VISUAL
+   ============================================================ */
+.week-summary-row{
+  display:flex;gap:.4rem;align-items:center;
+  margin-bottom:.5rem;
+  padding:.5rem .75rem;
+  background:var(--surface);
+  border-radius:10px;border:1px dashed var(--border);
+  flex-wrap:wrap;
+}
+.week-circle{
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;
+  flex-shrink:0;
+}
+.week-circle.done{background:var(--green);color:var(--green-deep);}
+.week-circle.rest{background:var(--border-soft);color:var(--text-light);}
+
+/* ============================================================
+   LOADING
+   ============================================================ */
+#loading-overlay{
+  position:fixed;inset:0;z-index:1100;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1rem;
+}
+.loader-flower{font-size:3rem;animation:spin 2s linear infinite;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:600px){
+  .card-grid{grid-template-columns:repeat(2,1fr);}
+  .achievements-grid{grid-template-columns:repeat(3,1fr);}
+  .nav-tabs{gap:.2rem;}
+  .nav-tab{font-size:.65rem;padding:.25rem .45rem;}
+  #btn-register-today{font-size:1rem;padding:.9rem 1.5rem;}
+  .sec-title{font-size:1.3rem;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:400px){
+  .achievements-grid{grid-template-columns:repeat(2,1fr);}
+  .card-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ============================================================
+   CENTRO DE SEGUIMIENTO DE LA CAMPEONA — ESTILOS ADMIN
+   ============================================================ */
+.tracker-hero{
+  background:linear-gradient(135deg,rgba(184,212,232,.4),rgba(212,197,232,.3),rgba(245,198,212,.2));
+  border:2px dashed var(--blue-deep);
+  border-radius:var(--radius);
+  padding:1.5rem 1.25rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+  margin-bottom:1.1rem;
+}
+.tracker-hero::before{
+  content:'📌';position:absolute;top:8px;right:14px;
+  font-size:1.3rem;transform:rotate(12deg);opacity:.7;
+}
+.tracker-hero-title{
+  font-family:var(--font-hand);
+  font-size:1.9rem;font-weight:700;
+  color:var(--blue-deep);
+  margin-bottom:.2rem;
+}
+.tracker-hero-sub{
+  font-size:.82rem;color:var(--text-soft);font-weight:600;
+}
+
+.tracker-big-bar{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  margin-bottom:1rem;
+  box-shadow:var(--shadow);
+}
+.tracker-bar-label{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:.6rem;
+}
+.tracker-bar-label span:first-child{
+  font-family:var(--font-hand);font-size:1.15rem;font-weight:700;
+}
+.tracker-bar-label span:last-child{
+  font-size:1rem;font-weight:900;color:var(--blue-deep);
+}
+.progress-wrap-lg{
+  background:var(--border-soft);border-radius:99px;
+  height:22px;overflow:hidden;border:2px solid var(--border);
+}
+.progress-bar-lg{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue-deep),var(--teal),var(--green-deep));
+  transition:width 1s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.progress-bar-lg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  animation:shimmer 2.5s infinite;
+}
+.tracker-bar-sub{
+  display:flex;justify-content:space-between;
+  margin-top:.5rem;font-size:.72rem;color:var(--text-light);font-weight:700;
+}
+
+/* Tabla historial */
+.tracker-table{
+  width:100%;border-collapse:collapse;font-size:.8rem;
+}
+.tracker-table th{
+  background:var(--blue-light);color:var(--text);
+  font-weight:700;padding:.5rem .6rem;
+  text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;
+}
+.tracker-table th:first-child{border-radius:8px 0 0 8px;}
+.tracker-table th:last-child{border-radius:0 8px 8px 0;}
+.tracker-table td{
+  padding:.5rem .6rem;border-bottom:1px dashed var(--border-soft);
+  vertical-align:middle;color:var(--text-soft);
+}
+.tracker-table tr:last-child td{border-bottom:none;}
+.tracker-table tr:hover td{background:rgba(184,212,232,.08);}
+
+/* Cal admin — read-only */
+.cal-day-ro{
+  aspect-ratio:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  border-radius:12px;
+  font-size:.82rem;font-weight:700;
+  border:2px solid transparent;
+  background:var(--surface);
+  position:relative;
+  transition:transform .15s;
+  cursor:default;
+}
+.cal-day-ro.done{
+  background:linear-gradient(135deg,rgba(184,218,181,.55),rgba(168,213,209,.35));
+  border-color:var(--green-deep);color:var(--green-deep);
+  box-shadow:0 2px 8px rgba(109,184,106,.18);
+}
+.cal-day-ro.today{border-color:var(--pink-deep) !important;box-shadow:0 0 0 3px rgba(232,143,168,.25);}
+.cal-day-ro.empty{visibility:hidden;}
+.cal-day-ro:hover{transform:scale(1.06);z-index:2;}
+
+/* Logros admin grid */
+.tracker-ach-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+  gap:.75rem;
+}
+.tracker-ach{
+  border-radius:var(--radius-sm);
+  padding:.9rem .75rem;
+  text-align:center;
+  border:1.5px solid var(--border);
+  background:var(--card);
+  transition:transform .2s;
+  opacity:.4;
+  filter:grayscale(.6);
+}
+.tracker-ach.got{
+  opacity:1;filter:none;
+  background:linear-gradient(135deg,rgba(253,232,154,.35),rgba(245,198,212,.2));
+  border-color:var(--yellow-deep);
+  box-shadow:var(--shadow-sm);
+}
+.tracker-ach:hover{transform:translateY(-2px);}
+.tracker-ach .ta-icon{font-size:1.8rem;margin-bottom:.3rem;}
+.tracker-ach .ta-name{font-size:.72rem;font-weight:700;color:var(--text);}
+.tracker-ach .ta-badge{font-size:.6rem;font-weight:700;margin-top:.25rem;color:var(--yellow-deep);}
+
+/* Mascota admin */
+.tracker-pet{
+  display:flex;align-items:center;gap:1rem;
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:1.1rem;
+  box-shadow:var(--shadow-sm);margin-bottom:1rem;
+}
+.tracker-pet-emoji{font-size:3.2rem;animation:petFloat 3s ease-in-out infinite;}
+.tracker-pet-info{flex:1;}
+.tracker-pet-name{font-family:var(--font-hand);font-size:1.3rem;font-weight:700;color:var(--text);}
+.tracker-pet-status{font-size:.8rem;color:var(--text-soft);margin:.15rem 0;}
+.tracker-pet-next{font-size:.72rem;color:var(--text-light);font-weight:600;}
+
+/* Historial mensajes admin */
+.tracker-msg-item{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);padding:.75rem 1rem;
+  margin-bottom:.5rem;
+  display:flex;gap:.75rem;align-items:flex-start;
+  box-shadow:var(--shadow-sm);
+  transition:transform .15s;
+}
+.tracker-msg-item:hover{transform:translateX(3px);}
+.tracker-msg-item.pinned{border-color:var(--yellow-deep);background:linear-gradient(135deg,rgba(253,232,154,.15),rgba(255,255,255,1));}
+
+/* Tooltip comentario */
+.day-tooltip{
+  position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  background:var(--text);color:#fff;
+  font-size:.65rem;padding:.3rem .6rem;border-radius:6px;
+  white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;
+  pointer-events:none;opacity:0;transition:opacity .2s;z-index:10;
+}
+.cal-day-ro:hover .day-tooltip{opacity:1;}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING OVERLAY
+     ============================================================ -->
+<div id="loading-overlay">
+  <div class="loader-flower">🌸</div>
+  <div style="font-family:var(--font-hand);font-size:1.3rem;color:var(--text-soft);">
+    Cargando tu reto...
+  </div>
+</div>
+
+<!-- ============================================================
+     PANTALLA DE AUTENTICACIÓN
+     ============================================================ -->
+<div id="auth-screen" style="display:none;">
+  <div id="auth-box">
+    <div class="auth-decor">🌸</div>
+    <h2>Reto Fitness 💪</h2>
+    <p>Inicia sesión para ver tu progreso</p>
+
+    <!-- Tabs Login / Registro -->
+    <div class="auth-tab-row">
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Iniciar sesión</button>
+      <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Registrarse</button>
+    </div>
+
+    <div id="auth-form-login">
+      <label>Correo</label>
+      <input type="text" id="login-email" placeholder="correo@ejemplo.com"/>
+      <label>Contraseña</label>
+      <input type="text" id="login-password" placeholder="Contraseña" style="margin-bottom:.5rem;"/>
+      <button class="btn" style="width:100%;justify-content:center;margin-top:.5rem;" onclick="doLogin()">
+        ✨ Entrar
+      </button>
+    </div>
+
+    <div id="auth-form-register" style="display:none;">
+      <label>Correo</label>
+      <input type="text" id="reg-email" placeholder="correo@ejemplo.com"/>
+      <label>Contraseña (mín. 6 caracteres)</label>
+      <input type="text" id="reg-password" placeholder="Contraseña"/>
+      <button class="btn" style="width:100%;justify-content:center;margin-top:.75rem;" onclick="doRegister()">
+        🌟 Crear cuenta
+      </button>
+    </div>
+
+    <div id="auth-error"></div>
+
+    <div style="margin-top:1.5rem;padding:1rem;background:var(--blue-light);border-radius:10px;font-size:.75rem;color:var(--text-soft);text-align:left;line-height:1.5;">
+      <strong>👑 Administrador:</strong> usa el correo del administrador configurado en Firebase.<br/>
+      <strong>🌸 Participante:</strong> crea tu cuenta o usa la que te dieron.
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     POPUP DE LOGRO DESBLOQUEADO
+     ============================================================ -->
+<div id="achievement-popup">
+  <div class="ach-pop-label">🎉 ¡Logro desbloqueado!</div>
+  <div class="ach-pop-icon" id="ap-icon">🏆</div>
+  <div class="ach-pop-name" id="ap-name">Logro</div>
+  <div style="font-size:.7rem;color:var(--text-light);margin-top:.2rem;" id="ap-desc"></div>
+</div>
+
+<!-- ============================================================
+     CONFETI
+     ============================================================ -->
+<div id="confetti-container"></div>
+
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
+<div id="toast">✅ Guardado</div>
+
+<!-- ============================================================
+     NAV SUPERIOR
+     ============================================================ -->
+<nav id="topnav" style="display:none;">
+  <!-- Decoraciones -->
+  <div class="deco-star" style="top:4px;left:8px;font-size:.8rem;">✦</div>
+  <div class="deco-star" style="top:8px;right:120px;font-size:.6rem;">✦</div>
+
+  <h1 id="nav-title">🌸 Reto Fitness</h1>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('dashboard',this)">🏠 Inicio</button>
+    <button class="nav-tab" onclick="showSection('calendar',this)">📅 Calendario</button>
+    <button class="nav-tab" onclick="showSection('achievements',this)">🏆 Logros</button>
+    <button class="nav-tab" onclick="showSection('messages',this)">💌 Juez</button>
+    <button class="nav-tab" onclick="showSection('gallery',this)">🖼️ Galería</button>
+    <button class="nav-tab" onclick="showSection('stats',this)">📊 Stats</button>
+    <button class="nav-tab" onclick="showSection('prize',this)">🎁 Premio</button>
+    <button class="nav-tab" onclick="showSection('settings',this)">⚙️ Config</button>
+    <button class="nav-tab admin-only" id="nav-tracker-tab" onclick="showSection('tracker',this)" style="display:none;background:linear-gradient(135deg,var(--blue-light),var(--lavender));border-color:var(--blue-deep);">👑 Campeona</button>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0;">
+    <div id="sync-indicator">
+      <div class="sync-dot" id="sync-dot"></div>
+      <span id="sync-text">Sincronizado</span>
+    </div>
+    <div id="user-indicator">
+      <div id="user-dot"></div>
+      <span id="user-label">Cargando...</span>
+    </div>
+    <button class="btn btn-sm btn-ghost" onclick="doLogout()" title="Cerrar sesión">↩</button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     SECTION: DASHBOARD
+     ============================================================ -->
+<section id="section-dashboard" class="section" style="display:none;">
+
+  <!-- Decoraciones flotantes -->
+  <div class="deco-heart" style="top:20px;right:30px;">💛</div>
+  <div class="deco-star" style="top:60px;right:80px;">✦</div>
+
+  <!-- Banner Juez Supremo -->
+  <div id="moto-banner">
+    <span id="moto-banner-icon">💌</span>
+    <span id="moto-text" style="font-family:var(--font-hand);font-size:1.05rem;">Cargando mensaje...</span>
+  </div>
+
+  <!-- Grid principal: Mascota + Progreso -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem;">
+
+    <!-- Mascota -->
+    <div class="card" id="pet-container">
+      <div id="pet-emoji">🥚</div>
+      <div id="pet-name">Bebé</div>
+      <div id="pet-status">¡Tu aventura comienza!</div>
+    </div>
+
+    <!-- Progreso en días -->
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:.5rem;">
+      <div style="font-family:var(--font-hand);font-size:1.1rem;font-weight:700;color:var(--blue-deep);">
+        Tu progreso ✨
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:.35rem;">
+        <span style="font-size:2.2rem;font-weight:900;color:var(--text);" id="dash-done">0</span>
+        <span style="font-size:.8rem;color:var(--text-light);margin-bottom:.4rem;font-weight:700;">/60 ejercicios</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="main-progress" style="width:0%"></div>
+      </div>
+      <div style="font-size:.72rem;color:var(--text-light);font-weight:700;" id="pct-label">0% completado</div>
+      <div style="font-size:.72rem;color:var(--text-soft);margin-top:.1rem;" id="days-remaining-text">
+        — días restantes para el premio 🎁
+      </div>
+    </div>
+  </div>
+
+  <!-- Estadísticas rápidas -->
+  <div class="card-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🏃</div>
+      <div class="stat-val" id="stat-done">0</div>
+      <div class="stat-lbl">Ejercicios</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-val" id="stat-remaining">60</div>
+      <div class="stat-lbl">Para ganar</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-val" id="stat-streak">0</div>
+      <div class="stat-lbl">Racha días</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📸</div>
+      <div class="stat-val" id="stat-evidence">0</div>
+      <div class="stat-lbl">Evidencias</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🥗</div>
+      <div class="stat-val" id="stat-nojunk">0</div>
+      <div class="stat-lbl">Días sin chatarra</div>
+    </div>
+  </div>
+
+  <!-- BOTÓN PRINCIPAL -->
+  <button id="btn-register-today" onclick="openTodayModal()">
+    ✏️ Registrar mi día de hoy
+  </button>
+
+  <!-- Barra de progreso general -->
+  <div class="card" style="margin-bottom:1rem;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:.6rem;align-items:center;">
+      <span style="font-family:var(--font-hand);font-size:1.1rem;font-weight:700;">Progreso del Reto 🌟</span>
+      <span style="font-weight:800;color:var(--blue-deep);font-size:1rem;" id="pct-label-2">0%</span>
+    </div>
+    <div class="progress-wrap" style="height:18px;">
+      <div class="progress-bar" id="main-progress-2" style="width:0%"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:.5rem;font-size:.72rem;color:var(--text-light);">
+      <span>🌱 Inicio</span>
+      <span id="prog-sub-center">0 / 60 ejercicios</span>
+      <span>🏆 Meta</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     SECTION: CALENDAR
+     ============================================================ -->
+<section id="section-calendar" class="section" style="display:none;">
+  <div class="sec-title">📅 Calendario del Reto</div>
+
+  <!-- Resumen semanal -->
+  <div class="card" style="margin-bottom:1rem;" id="weekly-summary-card">
+    <div style="font-family:var(--font-hand);font-size:1.1rem;font-weight:700;margin-bottom:.75rem;color:var(--blue-deep);">
+      🗓️ Progreso Semanal
+    </div>
+    <div id="weekly-summary"><!-- generado por JS --></div>
+    <div style="font-size:.72rem;color:var(--text-light);margin-top:.5rem;">
+      Meta: <strong>5 ejercicios por semana</strong>. Los días de descanso no cuentan como falla. 🌿
+    </div>
+  </div>
+
+  <!-- Calendario -->
+  <div class="card">
+    <div id="cal-header">
+      <div id="cal-nav">
+        <button onclick="calPrev()">‹</button>
+      </div>
+      <div id="cal-month-label">Mes</div>
+      <div id="cal-nav">
+        <button onclick="calNext()">›</button>
+      </div>
+    </div>
+    <!-- Días de la semana -->
+    <div id="cal-grid">
+      <div class="cal-dow">Lun</div><div class="cal-dow">Mar</div>
+      <div class="cal-dow">Mié</div><div class="cal-dow">Jue</div>
+      <div class="cal-dow">Vie</div><div class="cal-dow">Sáb</div>
+      <div class="cal-dow">Dom</div>
+    </div>
+    <!-- Leyenda -->
+    <div style="display:flex;gap:1rem;margin-top:.85rem;flex-wrap:wrap;font-size:.73rem;color:var(--text-light);">
+      <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--green);margin-right:4px;vertical-align:middle;"></span>Ejercicio hecho ✅</span>
+      <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--border-soft);border:1px dashed var(--border);margin-right:4px;vertical-align:middle;"></span>Descanso / pendiente</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink-deep);margin-right:4px;vertical-align:middle;"></span>Evidencia 📸</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green-deep);margin-right:4px;vertical-align:middle;"></span>Sin chatarra 🥗</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: ACHIEVEMENTS
+     ============================================================ -->
+<section id="section-achievements" class="section" style="display:none;">
+  <div class="sec-title">🏆 Mis Logros <span class="badge" id="ach-count">0/12</span></div>
+
+  <div style="margin-bottom:1rem;padding:1rem;background:var(--yellow);border-radius:var(--radius);font-family:var(--font-hand);font-size:1rem;box-shadow:var(--shadow-sm);transform:rotate(-.3deg);">
+    💫 ¡Cada logro desbloqueado es un paso más en tu aventura! Colecciónalos todos.
+  </div>
+
+  <div class="achievements-grid" id="achievements-grid">
+    <!-- Generado por JS -->
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: MESSAGES (JUEZ SUPREMO)
+     ============================================================ -->
+<section id="section-messages" class="section" style="display:none;">
+  <div class="sec-title">💌 Mensajes del Juez Supremo</div>
+
+  <!-- Panel de agregar — solo admins -->
+  <div class="card admin-only" id="add-message-card" style="margin-bottom:1rem;display:none;">
+    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;">
+      <span style="font-family:var(--font-hand);font-size:1.1rem;font-weight:700;color:var(--blue-deep);">✍️ Nuevo mensaje</span>
+      <span class="admin-badge">👑 Solo Admin</span>
+    </div>
+    <textarea id="new-msg-text" placeholder="Escribe algo bonito y motivador... 💕"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-sm" onclick="addMessage()">💌 Agregar nota</button>
+    </div>
+  </div>
+
+  <!-- Nota decorativa para participante -->
+  <div id="messages-participant-note" style="display:none;margin-bottom:1rem;">
+    <div class="sticky-note sticky-note-pink" style="font-size:.9rem;transform:rotate(.5deg);">
+      💬 Estas son las notas que te deja el Juez Supremo. ¡Léelas con cariño! 🌸
+    </div>
+  </div>
+
+  <!-- Lista de mensajes -->
+  <div id="messages-list"><!-- Generado por JS --></div>
+</section>
+
+<!-- ============================================================
+     SECTION: GALLERY
+     ============================================================ -->
+<section id="section-gallery" class="section" style="display:none;">
+  <div class="sec-title">🖼️ Galería Motivacional</div>
+
+  <div class="sticky-note sticky-note-blue" style="margin-bottom:1rem;font-size:.92rem;">
+    📸 Tus imágenes motivacionales. ¡Como fotos pegadas en un diario! ✂️✨
+  </div>
+
+  <!-- Galería de polaroids -->
+  <div class="gallery-grid" id="gallery-grid">
+    <div id="gallery-empty" style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text-light);font-family:var(--font-hand);font-size:1.2rem;">
+      📷 Aún no hay fotos.<br/>¡Agrega una para decorar tu diario!
+    </div>
+  </div>
+
+  <!-- Botón agregar — cualquiera puede agregar -->
+  <div class="card" style="margin-top:1rem;">
+    <div style="font-family:var(--font-hand);font-size:1rem;font-weight:700;margin-bottom:.5rem;color:var(--blue-deep);">
+      ➕ Agregar foto motivacional
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-sm" onclick="document.getElementById('gallery-upload').click()">
+        🖼️ Elegir imagen
+      </button>
+      <input type="file" id="gallery-upload" accept="image/*" style="display:none" onchange="uploadGalleryImage(event)"/>
+    </div>
+    <div style="font-size:.72rem;color:var(--text-light);margin-top:.4rem;">
+      Las imágenes se guardan en Firebase y las ven los dos. 💕
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: STATS
+     ============================================================ -->
+<section id="section-stats" class="section" style="display:none;">
+  <div class="sec-title">📊 Estadísticas</div>
+
+  <div class="card-grid">
+    <div class="stat-card"><div class="stat-icon">⏱️</div><div class="stat-val" id="st-avg-min">0</div><div class="stat-lbl">Min promedio</div></div>
+    <div class="stat-card"><div class="stat-icon">💎</div><div class="stat-val" id="st-total-min">0</div><div class="stat-lbl">Min totales</div></div>
+    <div class="stat-card"><div class="stat-icon">🏅</div><div class="stat-val" id="st-best-streak">0</div><div class="stat-lbl">Mejor racha</div></div>
+    <div class="stat-card"><div class="stat-icon">📸</div><div class="stat-val" id="st-no-ev">0</div><div class="stat-lbl">Sin evidencia</div></div>
+    <div class="stat-card"><div class="stat-icon">🍔</div><div class="stat-val" id="st-junk">0</div><div class="stat-lbl">Días con chatarra</div></div>
+    <div class="stat-card"><div class="stat-icon">🥗</div><div class="stat-val" id="st-nojunk-count">0</div><div class="stat-lbl">Días sin chatarra</div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title" style="font-size:1.1rem;margin-bottom:.75rem;">📋 Historial reciente</div>
+    <div id="history-list" style="font-size:.85rem;"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: PRIZE
+     ============================================================ -->
+<section id="section-prize" class="section" style="display:none;">
+  <div class="sec-title">🎁 Premio Final</div>
+
+  <div id="prize-card" class="card">
+    <!-- Estado bloqueado -->
+    <div id="prize-locked">
+      <div style="font-size:4rem;margin-bottom:.75rem;filter:grayscale(.3);">🔒</div>
+      <div style="font-family:var(--font-hand);font-size:1.8rem;font-weight:700;color:var(--text-soft);">
+        Premio bloqueado
+      </div>
+      <div style="color:var(--text-light);margin-top:.5rem;font-size:.9rem;max-width:280px;margin-left:auto;margin-right:auto;line-height:1.5;">
+        ¡Completa 60 ejercicios para desbloquear tu gran premio! 💪
+      </div>
+      <div style="margin-top:1.5rem;max-width:320px;margin-left:auto;margin-right:auto;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+          <span style="font-size:.78rem;color:var(--text-light);font-weight:700;">Progreso</span>
+          <span style="font-size:.78rem;font-weight:800;color:var(--blue-deep);" id="prize-pct">0%</span>
+        </div>
+        <div class="progress-wrap" style="height:16px;">
+          <div class="progress-bar progress-bar-gold" id="prize-progress" style="width:0%"></div>
+        </div>
+        <div style="text-align:center;margin-top:.5rem;color:var(--text-light);font-size:.8rem;" id="prize-counter">
+          0 / 60 ejercicios
+        </div>
+      </div>
+      <!-- Motivación mientras espera -->
+      <div style="margin-top:1.5rem;font-family:var(--font-hand);font-size:1.1rem;color:var(--text-soft);">
+        ¡Tú puedes! Cada día cuenta 🌟
+      </div>
+    </div>
+
+    <!-- Estado desbloqueado -->
+    <div id="prize-unlocked" style="display:none;">
+      <div style="font-size:5rem;margin-bottom:.75rem;animation:petEvolve .8s ease;">🎉</div>
+      <div style="font-family:var(--font-hand);font-size:2.2rem;font-weight:700;
+           background:linear-gradient(135deg,var(--yellow-deep),var(--pink-deep));
+           -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+           margin-bottom:.3rem;">
+        ¡LO LOGRASTE!
+      </div>
+      <div style="font-family:var(--font-hand);font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:.75rem;">
+        GANASTE EL GRAN PREMIO 👑
+      </div>
+      <div style="font-size:3rem;margin:.5rem 0;">🎊 🏆 🎊</div>
+      <div style="font-family:var(--font-hand);font-size:1.3rem;font-weight:700;color:var(--blue-deep);margin-top:.75rem;" id="prize-name-display">
+        🎁 Tu premio especial
+      </div>
+      <div style="margin-top:1.25rem;font-size:.9rem;color:var(--text-soft);">
+        Eres una leyenda del fitness. ¡Orgullo total! 🌟
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: SETTINGS (CONFIGURACIÓN)
+     ============================================================ -->
+<section id="section-settings" class="section" style="display:none;">
+  <div class="sec-title">⚙️ Configuración</div>
+
+  <!-- Config del reto — solo admin -->
+  <div class="settings-section admin-only" id="admin-settings-card">
+    <div class="settings-section-title">
+      👑 Configuración del Reto
+      <span class="admin-badge">Solo Admin</span>
+    </div>
+
+    <label>Nombre del reto</label>
+    <input type="text" id="cfg-name" placeholder="Reto Fitness 60 Días"/>
+
+    <label>Descripción del premio</label>
+    <input type="text" id="cfg-prize" placeholder="Ej: Viaje a la playa, cena romántica..."/>
+
+    <label>Fecha de inicio</label>
+    <input type="text" id="cfg-start" placeholder="YYYY-MM-DD"/>
+
+    <label>Reglas del reto</label>
+    <textarea id="cfg-rules" placeholder="Escribe las reglas aquí..."></textarea>
+
+    <div class="btn-row">
+      <button class="btn btn-success" onclick="saveConfig()">💾 Guardar cambios</button>
+    </div>
+  </div>
+
+  <!-- Info de la cuenta -->
+  <div class="settings-section">
+    <div class="settings-section-title">👤 Mi Cuenta</div>
+    <div style="font-size:.85rem;color:var(--text-soft);">
+      <strong>Correo:</strong> <span id="cfg-email-display">—</span><br/>
+      <strong>Rol:</strong> <span id="cfg-role-display">—</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()">↩ Cerrar sesión</button>
+    </div>
+  </div>
+
+  <!-- Zona de peligro — solo admin -->
+  <div class="settings-section admin-only" id="danger-zone-card">
+    <div class="settings-section-title" style="color:var(--pink-deep);">⚠️ Zona de peligro</div>
+    <p style="font-size:.82rem;color:var(--text-soft);margin-bottom:.75rem;">
+      Esta acción borrará todos los registros de días y logros. La configuración y mensajes se conservarán.
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-danger" onclick="confirmReset()">🔄 Reiniciar el reto</button>
+    </div>
+  </div>
+
+  <!-- Instrucciones Firebase -->
+  <div class="settings-section">
+    <div class="settings-section-title">🔥 Acerca de Firebase</div>
+    <div style="font-size:.78rem;color:var(--text-soft);line-height:1.7;">
+      Esta app usa <strong>Firebase</strong> para sincronizar los datos entre los dos dispositivos en tiempo real.<br/><br/>
+      Para configurar tu propio Firebase, busca la sección <code>CONFIGURACIÓN FIREBASE</code> al final del código HTML
+      y reemplaza los valores con los de tu proyecto en <a href="https://console.firebase.google.com" target="_blank" style="color:var(--blue-deep);">console.firebase.google.com</a>.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MODAL: DÍA INDIVIDUAL
+     ============================================================ -->
+<div class="modal-overlay" id="day-modal">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span id="modal-day-title">📅 Hoy</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="check-row">
+      <input type="checkbox" id="md-done"/>
+      <label for="md-done">✅ ¡Hice ejercicio hoy!</label>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="md-evidence"/>
+      <label for="md-evidence">📸 Evidencia enviada por WhatsApp</label>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="md-nojunk"/>
+      <label for="md-nojunk">🥗 Sin comida chatarra este día</label>
+    </div>
+
+    <label>Tipo de ejercicio</label>
+    <input type="text" id="md-exercise" placeholder="Ej: Cardio, Pesas, Yoga, Caminata..."/>
+
+    <label>Minutos ejercitados</label>
+    <input type="number" id="md-minutes" min="0" max="300" placeholder="30"/>
+
+    <label>¿Cómo te fue hoy? (opcional)</label>
+    <textarea id="md-notes" placeholder="Cuéntame cómo estuvo tu entrenamiento 💬"></textarea>
+
+    <div class="btn-row" style="margin-top:1rem;">
+      <button class="btn btn-success" onclick="saveDay()">💾 Guardar mi día</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL: EDITAR MENSAJE
+     ============================================================ -->
+<div class="modal-overlay" id="msg-modal">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span>✏️ Editar Nota</span>
+      <button class="modal-close" onclick="closeMsgModal()">✕</button>
+    </div>
+    <label>Mensaje</label>
+    <textarea id="edit-msg-text" placeholder="Escribe algo bonito..."></textarea>
+    <div class="btn-row" style="margin-top:.75rem;">
+      <button class="btn btn-success" onclick="saveEditedMessage()">💾 Guardar</button>
+      <button class="btn btn-ghost" onclick="closeMsgModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL: CONFIRMACIÓN REINICIO
+     ============================================================ -->
+<div class="modal-overlay" id="reset-modal">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span>⚠️ Reiniciar Reto</span>
+      <button class="modal-close" onclick="document.getElementById('reset-modal').classList.remove('open')">✕</button>
+    </div>
+    <p style="margin-bottom:1rem;color:var(--text-soft);font-size:.9rem;line-height:1.5;">
+      ¿Estás seguro? Se borrarán todos los registros de días y logros. La configuración y mensajes se conservarán.
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-danger" onclick="resetChallenge()">🔄 Sí, reiniciar todo</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('reset-modal').classList.remove('open')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION: CENTRO DE SEGUIMIENTO DE LA CAMPEONA (solo admin)
+     ============================================================ -->
+<section id="section-tracker" class="section" style="display:none;">
+
+  <!-- Encabezado hero -->
+  <div class="tracker-hero">
+    <div class="deco-star" style="top:10px;left:14px;font-size:1rem;">✦</div>
+    <div class="deco-heart" style="bottom:10px;left:40px;font-size:.9rem;">💛</div>
+    <div class="tracker-hero-title">👑 Centro de Seguimiento de la Campeona</div>
+    <div class="tracker-hero-sub">📖 Diario de la Guerrera · Vista exclusiva del Juez Supremo</div>
+  </div>
+
+  <!-- Tarjetas de resumen general -->
+  <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-bottom:1rem;">
+    <div class="stat-card" style="border-top:3px solid var(--blue-deep);">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-val" id="tr-done">0</div>
+      <div class="stat-lbl">Ejercicios</div>
+    </div>
+    <div class="stat-card" style="border-top:3px solid var(--green-deep);">
+      <div class="stat-icon">📈</div>
+      <div class="stat-val" id="tr-pct">0%</div>
+      <div class="stat-lbl">Completado</div>
+    </div>
+    <div class="stat-card" style="border-top:3px solid var(--pink-deep);">
+      <div class="stat-icon">📸</div>
+      <div class="stat-val" id="tr-evidence">0</div>
+      <div class="stat-lbl">Evidencias</div>
+    </div>
+    <div class="stat-card" style="border-top:3px solid var(--teal);">
+      <div class="stat-icon">🥗</div>
+      <div class="stat-val" id="tr-nojunk">0</div>
+      <div class="stat-lbl">Sin chatarra</div>
+    </div>
+    <div class="stat-card" style="border-top:3px solid var(--yellow-deep);">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-val" id="tr-streak">0</div>
+      <div class="stat-lbl">Racha actual</div>
+    </div>
+    <div class="stat-card" style="border-top:3px solid var(--lavender);">
+      <div class="stat-icon">📅</div>
+      <div class="stat-val" id="tr-weeks">0</div>
+      <div class="stat-lbl">Semanas ≥5</div>
+    </div>
+  </div>
+
+  <!-- Barra de progreso grande -->
+  <div class="tracker-big-bar">
+    <div class="tracker-bar-label">
+      <span>🌟 Progreso del Reto</span>
+      <span id="tr-pct-bar">0%</span>
+    </div>
+    <div class="progress-wrap-lg">
+      <div class="progress-bar-lg" id="tr-progress-bar" style="width:0%"></div>
+    </div>
+    <div class="tracker-bar-sub">
+      <span>🌱 Inicio</span>
+      <span id="tr-bar-label">0 / 60 ejercicios</span>
+      <span>🏆 Meta</span>
+    </div>
+  </div>
+
+  <!-- Mascota actual -->
+  <div style="font-family:var(--font-hand);font-size:1.2rem;font-weight:700;margin-bottom:.6rem;color:var(--text);">
+    🐾 Estado de la Mascota
+  </div>
+  <div class="tracker-pet">
+    <div class="tracker-pet-emoji" id="tr-pet-emoji">🥚</div>
+    <div class="tracker-pet-info">
+      <div class="tracker-pet-name" id="tr-pet-name">Huevito</div>
+      <div class="tracker-pet-status" id="tr-pet-status">¡La aventura está por comenzar!</div>
+      <div style="margin:.5rem 0 .3rem;">
+        <div class="progress-wrap" style="height:10px;">
+          <div class="progress-bar progress-bar-pink" id="tr-pet-bar" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="tracker-pet-next" id="tr-pet-next">Próxima evolución: 10%</div>
+    </div>
+  </div>
+
+  <!-- Calendario de solo lectura -->
+  <div style="font-family:var(--font-hand);font-size:1.2rem;font-weight:700;margin-bottom:.6rem;color:var(--text);">
+    📅 Calendario Completo
+  </div>
+  <div class="card" style="margin-bottom:1rem;">
+    <div id="cal-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+      <div>
+        <button onclick="trCalPrev()" style="background:var(--blue-light);border:1.5px solid var(--border);color:var(--text);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;font-weight:700;">‹</button>
+      </div>
+      <div id="tr-cal-month-label" style="font-family:var(--font-hand);font-size:1.3rem;font-weight:700;color:var(--blue-deep);">Mes</div>
+      <div>
+        <button onclick="trCalNext()" style="background:var(--blue-light);border:1.5px solid var(--border);color:var(--text);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;font-weight:700;">›</button>
+      </div>
+    </div>
+    <div id="tr-cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;">
+      <div class="cal-dow">Lun</div><div class="cal-dow">Mar</div>
+      <div class="cal-dow">Mié</div><div class="cal-dow">Jue</div>
+      <div class="cal-dow">Vie</div><div class="cal-dow">Sáb</div>
+      <div class="cal-dow">Dom</div>
+    </div>
+    <!-- Leyenda -->
+    <div style="display:flex;gap:1rem;margin-top:.85rem;flex-wrap:wrap;font-size:.73rem;color:var(--text-light);">
+      <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--green);margin-right:4px;vertical-align:middle;"></span>Ejercicio ✅</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink-deep);margin-right:4px;vertical-align:middle;"></span>Evidencia 📸</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green-deep);margin-right:4px;vertical-align:middle;"></span>Sin chatarra 🥗</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--blue-deep);margin-right:4px;vertical-align:middle;"></span>Nota 💬</span>
+    </div>
+  </div>
+
+  <!-- Historial de entrenamientos -->
+  <div style="font-family:var(--font-hand);font-size:1.2rem;font-weight:700;margin-bottom:.6rem;color:var(--text);">
+    📋 Historial de Entrenamientos
+  </div>
+  <div class="card" style="margin-bottom:1rem;overflow-x:auto;">
+    <div id="tr-history-list">
+      <div style="color:var(--text-light);font-size:.85rem;text-align:center;padding:1.5rem;">Cargando historial...</div>
+    </div>
+  </div>
+
+  <!-- Logros desbloqueados -->
+  <div style="font-family:var(--font-hand);font-size:1.2rem;font-weight:700;margin-bottom:.6rem;color:var(--text);display:flex;align-items:center;gap:.5rem;">
+    🏅 Logros de la Campeona
+    <span class="badge" id="tr-ach-count">0/12</span>
+  </div>
+  <div class="tracker-ach-grid" id="tr-ach-grid" style="margin-bottom:1rem;">
+    <!-- generado por JS -->
+  </div>
+
+  <!-- Mensajes del juez + historial -->
+  <div style="font-family:var(--font-hand);font-size:1.2rem;font-weight:700;margin-bottom:.6rem;color:var(--text);">
+    💌 Mensajes Enviados al Juez
+  </div>
+  <div class="card admin-only" style="margin-bottom:.75rem;display:none;" id="tr-add-msg-card">
+    <div style="font-family:var(--font-hand);font-size:1rem;font-weight:700;color:var(--blue-deep);margin-bottom:.5rem;">✍️ Escribir nuevo mensaje</div>
+    <textarea id="tr-new-msg" placeholder="Escribe algo motivador... 💕"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-sm" onclick="addMessageFromTracker()">💌 Enviar nota</button>
+    </div>
+  </div>
+  <div id="tr-messages-list" style="margin-bottom:1rem;">
+    <!-- generado por JS -->
+  </div>
+
+</section>
+
+<!-- ============================================================
+     FIREBASE SDK — Cargado desde CDN (no requiere npm)
+     ============================================================ -->
+<script type="module">
+/* ============================================================
+   ██████╗ CONFIGURACIÓN FIREBASE
+   ══════════════════════════════════════════════════════════════
+   INSTRUCCIONES PARA EL DUEÑO DEL PROYECTO:
+   ─────────────────────────────────────────
+   1. Ve a https://console.firebase.google.com
+   2. Crea un nuevo proyecto (o usa uno existente)
+   3. Ve a "Configuración del proyecto" → "Tus apps" → "Web"
+   4. Copia los datos de configuración y pégalos aquí abajo
+   5. En Firebase, activa:
+      - Authentication (Email/Password)
+      - Firestore Database (en modo producción o prueba)
+   6. En Firestore, crea las reglas de seguridad adecuadas
+      (ver comentario más abajo sobre reglas)
+   ============================================================ */
+const firebaseConfig = {
+    apiKey: "AIzaSyBSdrszCtgICVlYwr2f5h8MGwiCsJwETRI",
+    authDomain: "ejercicio-65775.firebaseapp.com",
+    projectId: "ejercicio-65775",
+    storageBucket: "ejercicio-65775.firebasestorage.app",
+    messagingSenderId: "997067325296",
+    appId: "1:997067325296:web:bb1cd32f29053226cd59b5",
+};
+
+/* ============================================================
+   CORREO DEL ADMINISTRADOR
+   ─────────────────────────────────────────
+   Pon aquí el correo que usarás como administrador/juez supremo.
+   Ese usuario tendrá acceso a editar mensajes, configuración, etc.
+   ============================================================ */
+const ADMIN_EMAIL = "admin@gmail.com";
+
+/* ============================================================
+   REGLAS DE FIRESTORE RECOMENDADAS
+   ─────────────────────────────────────────
+   Ve a Firebase Console → Firestore → Reglas y pega esto:
+
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /reto/{document=**} {
+         allow read: if request.auth != null;
+         allow write: if request.auth != null;
+       }
+     }
+   }
+
+   Esto permite que solo usuarios autenticados lean/escriban.
+   ============================================================ */
+
+/* ─── Importar Firebase desde CDN ─── */
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  onSnapshot,
+  arrayUnion,
+  arrayRemove
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+/* ─── Inicializar Firebase ─── */
+const firebaseApp = initializeApp(firebaseConfig);
+const auth        = getAuth(firebaseApp);
+const db          = getFirestore(firebaseApp);
+
+/* ============================================================
+   ESTADO GLOBAL DE LA APLICACIÓN
+   ─────────────────────────────────────────
+   APP contiene todos los datos del reto.
+   Se sincroniza con Firestore en tiempo real.
+   ============================================================ */
+let APP = {
+  config: {
+    name:      '🌸 Reto Fitness 60 Días',
+    prize:     'El Gran Premio',
+    days:      60,
+    startDate: new Date().toISOString().split('T')[0],
+    rules:     'Ejercicio mínimo 5 veces por semana.\nMínimo 30 min por sesión.\nEnviar evidencia por WhatsApp.',
+  },
+  days:                 {},   // Registro por día: clave = 'YYYY-MM-DD'
+  messages:             [],   // Mensajes del Juez Supremo
+  gallery:              [],   // Imágenes motivacionales (URLs o base64)
+  unlockedAchievements: [],   // IDs de logros desbloqueados
+};
+
+/* ─── Variables de UI ─── */
+let currentUser       = null;   // Usuario Firebase Auth
+let isAdmin           = false;  // ¿Es el admin?
+let currentModalDate  = null;
+let editingMsgId      = null;
+let calYear           = new Date().getFullYear();
+let calMonth          = new Date().getMonth();
+let firestoreListener = null;   // Listener de Firestore (para detenerlo al cerrar)
+
+/* ─── Referencia al documento principal de Firestore ─── */
+// Toda la app usa un único documento "main" dentro de la colección "reto"
+const FIRESTORE_DOC = 'reto/main';
+
+/* ============================================================
+   FIRESTORE: ESCUCHAR CAMBIOS EN TIEMPO REAL
+   ─────────────────────────────────────────
+   onSnapshot() se ejecuta cada vez que el documento cambia en
+   Firestore (desde cualquier dispositivo).
+   ============================================================ */
+function startRealtimeListener() {
+  // Cancelar listener anterior si existe
+  if (firestoreListener) firestoreListener();
+
+  const docRef = doc(db, 'reto', 'main');
+
+  firestoreListener = onSnapshot(docRef, (snapshot) => {
+    if (snapshot.exists()) {
+      const data = snapshot.data();
+      // Mezclar los datos de Firestore con el estado local
+      APP = { ...APP, ...data };
+      // Actualizar la UI con los nuevos datos
+      refreshAll();
+    } else {
+      // Primera vez: inicializar el documento en Firestore
+      initFirestoreDoc();
+    }
+    setSyncState('ok');
+  }, (error) => {
+    console.error('Error de Firestore:', error);
+    setSyncState('error');
+  });
+}
+
+/* ─── Inicializar documento en Firestore (primera vez) ─── */
+async function initFirestoreDoc() {
+  try {
+    await setDoc(doc(db, 'reto', 'main'), APP);
+    showToast('🌸 Reto iniciado en la nube');
+  } catch(e) {
+    console.error('Error al inicializar:', e);
+  }
+}
+
+/* ============================================================
+   FIRESTORE: GUARDAR DATOS
+   ─────────────────────────────────────────
+   Cada vez que el usuario hace algo, guardamos en Firestore.
+   onSnapshot() del otro dispositivo lo detecta automáticamente.
+   ============================================================ */
+async function saveToFirestore(partialData) {
+  setSyncState('syncing');
+  try {
+    const docRef = doc(db, 'reto', 'main');
+    await updateDoc(docRef, partialData);
+    setSyncState('ok');
+  } catch(e) {
+    // Si el doc no existe, intentar crearlo completo
+    try {
+      await setDoc(doc(db, 'reto', 'main'), APP);
+      setSyncState('ok');
+    } catch(e2) {
+      setSyncState('error');
+      console.error('Error al guardar:', e2);
+    }
+  }
+}
+
+/* ─── Indicador de sincronización ─── */
+function setSyncState(state) {
+  const dot  = document.getElementById('sync-dot');
+  const text = document.getElementById('sync-text');
+  if (!dot) return;
+  dot.className = 'sync-dot';
+  if (state === 'syncing') { dot.classList.add('syncing'); text.textContent = 'Guardando...'; }
+  else if (state === 'error') { dot.classList.add('error'); text.textContent = 'Error'; }
+  else { text.textContent = 'Sincronizado ✓'; }
+}
+
+/* ============================================================
+   AUTENTICACIÓN
+   ============================================================ */
+
+/* ─── Escuchar cambios de sesión ─── */
+onAuthStateChanged(auth, (user) => {
+  document.getElementById('loading-overlay').style.display = 'none';
+
+  if (user) {
+    // Usuario autenticado
+    currentUser = user;
+    isAdmin = (user.email === ADMIN_EMAIL);
+
+    // Mostrar la app
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('topnav').style.display = 'flex';
+    document.querySelectorAll('.section').forEach(s => s.style.display = '');
+    showSection('dashboard', document.querySelector('.nav-tab.active'));
+
+    // Actualizar indicador de usuario
+    document.getElementById('user-label').textContent = isAdmin ? '👑 Admin' : '🌸 Participante';
+    document.getElementById('user-dot').style.background = isAdmin ? 'var(--yellow-deep)' : 'var(--green-deep)';
+
+    // Mostrar/ocultar elementos de admin
+    document.querySelectorAll('.admin-only').forEach(el => {
+      el.style.display = isAdmin ? '' : 'none';
+    });
+    // Mostrar tab de tracker solo para admin
+    const trackerTab = document.getElementById('nav-tracker-tab');
+    if (trackerTab) trackerTab.style.display = isAdmin ? '' : 'none';
+    if (document.getElementById('add-message-card')) {
+      document.getElementById('add-message-card').style.display = isAdmin ? '' : 'none';
+    }
+    if (document.getElementById('messages-participant-note')) {
+      document.getElementById('messages-participant-note').style.display = isAdmin ? 'none' : '';
+    }
+
+    // Config display
+    const emailDisplay = document.getElementById('cfg-email-display');
+    const roleDisplay  = document.getElementById('cfg-role-display');
+    if (emailDisplay) emailDisplay.textContent = user.email;
+    if (roleDisplay) roleDisplay.textContent = isAdmin ? '👑 Administrador (Juez Supremo)' : '🌸 Participante';
+
+    // Iniciar escucha en tiempo real de Firestore
+    startRealtimeListener();
+
+  } else {
+    // No autenticado → mostrar pantalla de login
+    currentUser = null;
+    isAdmin = false;
+    if (firestoreListener) firestoreListener();
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('topnav').style.display = 'none';
+  }
+});
+
+/* ─── Cambiar entre Login y Registro ─── */
+window.switchAuthTab = function(tab) {
+  document.getElementById('auth-form-login').style.display    = tab === 'login'    ? '' : 'none';
+  document.getElementById('auth-form-register').style.display = tab === 'register' ? '' : 'none';
+  document.getElementById('tab-login').classList.toggle('active',    tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  document.getElementById('auth-error').textContent = '';
+};
+
+/* ─── Login ─── */
+window.doLogin = async function() {
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl    = document.getElementById('auth-error');
+  errEl.textContent = '';
+
+  if (!email || !password) { errEl.textContent = 'Por favor llena todos los campos.'; return; }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch(e) {
+    const msgs = {
+      'auth/user-not-found':  'Usuario no encontrado.',
+      'auth/wrong-password':  'Contraseña incorrecta.',
+      'auth/invalid-email':   'Correo inválido.',
+      'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+    };
+    errEl.textContent = msgs[e.code] || 'Error: ' + e.message;
+  }
+};
+
+/* ─── Registro ─── */
+window.doRegister = async function() {
+  const email    = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const errEl    = document.getElementById('auth-error');
+  errEl.textContent = '';
+
+  if (!email || !password) { errEl.textContent = 'Por favor llena todos los campos.'; return; }
+  if (password.length < 6) { errEl.textContent = 'La contraseña debe tener mínimo 6 caracteres.'; return; }
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    showToast('🌸 ¡Cuenta creada!');
+  } catch(e) {
+    const msgs = {
+      'auth/email-already-in-use': 'Ese correo ya está registrado.',
+      'auth/invalid-email':        'Correo inválido.',
+      'auth/weak-password':        'Contraseña muy débil.',
+    };
+    errEl.textContent = msgs[e.code] || 'Error: ' + e.message;
+  }
+};
+
+/* ─── Logout ─── */
+window.doLogout = async function() {
+  if (firestoreListener) firestoreListener();
+  await signOut(auth);
+  showToast('👋 Hasta pronto');
+};
+
+/* ============================================================
+   NAVEGACIÓN DE SECCIONES
+   ============================================================ */
+window.showSection = function(id, tabEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const sec = document.getElementById('section-' + id);
+  if (sec) sec.classList.add('active');
+  if (tabEl) tabEl.classList.add('active');
+  // Re-render según sección
+  if (id === 'calendar')     renderCalendar();
+  if (id === 'achievements') renderAchievements();
+  if (id === 'messages')     renderMessages();
+  if (id === 'gallery')      renderGallery();
+  if (id === 'stats')        renderStats();
+  if (id === 'settings')     loadConfig();
+  if (id === 'tracker')      renderTracker();
+};
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastTimer;
+window.showToast = function(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+};
+
+/* ============================================================
+   CÁLCULOS DEL RETO
+   ============================================================ */
+
+function getDoneCount() {
+  return Object.values(APP.days).filter(d => d.done).length;
+}
+
+function getEvidenceCount() {
+  return Object.values(APP.days).filter(d => d.evidence).length;
+}
+
+function getNoJunkCount() {
+  return Object.values(APP.days).filter(d => d.nojunk).length;
+}
+
+function getStartDate() {
+  if (!APP.config.startDate) return new Date();
+  return new Date(APP.config.startDate + 'T00:00:00');
+}
+
+function getDaysSinceStart() {
+  const start = getStartDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+  return Math.max(0, Math.floor((today - start) / 86400000));
+}
+
+function getProgress() {
+  const done = getDoneCount();
+  const max  = APP.config.days || 60;
+  return Math.min(100, Math.round((done / max) * 100));
+}
+
+function getCurrentStreak() {
+  let streak = 0;
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 0; ; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const key = d.toISOString().split('T')[0];
+    if (APP.days[key] && APP.days[key].done) {
+      streak++;
+    } else {
+      if (i === 0) continue; // Si hoy no hay registro aún, no rompe racha
+      break;
+    }
+  }
+  return streak;
+}
+
+function getBestStreak() {
+  let best = 0, current = 0;
+  const start = getStartDate();
+  for (let i = 0; i < (APP.config.days || 60) + 10; i++) {
+    const d = new Date(start);
+    d.setDate(d.getDate() + i);
+    const key = d.toISOString().split('T')[0];
+    if (APP.days[key] && APP.days[key].done) {
+      current++;
+      best = Math.max(best, current);
+    } else {
+      current = 0;
+    }
+  }
+  return best;
+}
+
+/* ─── Semanas de ejercicio ─── */
+function getWeeks() {
+  const start = getStartDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+  const totalDays = (APP.config.days || 60) + 7;
+  const weeks = [];
+
+  let weekStart = new Date(start);
+  // Ajustar al lunes de la semana de inicio
+  const dow = weekStart.getDay();
+  const diff = dow === 0 ? -6 : 1 - dow;
+  weekStart.setDate(weekStart.getDate() + diff);
+
+  for (let w = 0; w < Math.ceil(totalDays / 7) + 2; w++) {
+    const days = [];
+    for (let d = 0; d < 7; d++) {
+      const dd = new Date(weekStart);
+      dd.setDate(dd.getDate() + d);
+      const key = dd.toISOString().split('T')[0];
+      const inChallenge = dd >= start;
+      const isPast      = dd < today;
+      const isToday2    = dd.getTime() === today.getTime();
+      days.push({
+        date:        dd,
+        key,
+        data:        APP.days[key] || null,
+        inChallenge,
+        isPast,
+        isToday:     isToday2,
+      });
+    }
+    const exerciseDays = days.filter(d => d.inChallenge && d.data && d.data.done).length;
+    const hasData      = days.some(d => d.inChallenge);
+    if (hasData) {
+      const pastInChallengeDays = days.filter(d => d.inChallenge && (d.isPast || d.isToday)).length;
+      weeks.push({ days, exerciseDays, pastInChallengeDays });
+    }
+
+    weekStart.setDate(weekStart.getDate() + 7);
+    if (weekStart > today && w > 9) break;
+  }
+  return weeks;
+}
+
+/* ============================================================
+   MASCOTA EVOLUTIVA
+   ─────────────────────────────────────────
+   Evoluciona según % de progreso hacia 60 ejercicios.
+   No usa puntos, solo ejercicios completados.
+   ============================================================ */
+function getPetInfo(pct) {
+  if (pct <= 0)  return { emoji: '🥚',  name: 'Huevito',         status: '¡Tu aventura está por comenzar!' };
+  if (pct <= 10) return { emoji: '🐣',  name: 'Pollito',         status: '¡El cascarón se rompe!' };
+  if (pct <= 25) return { emoji: '🐥',  name: 'Patito',          status: '¡Dando tus primeros pasos!' };
+  if (pct <= 40) return { emoji: '🐦',  name: 'Pajarito',        status: '¡Aprendiendo a volar!' };
+  if (pct <= 55) return { emoji: '🦜',  name: 'Loro Aventurero', status: '¡Volando cada vez más alto!' };
+  if (pct <= 70) return { emoji: '🦅',  name: 'Águila',          status: '¡Conquistando el cielo!' };
+  if (pct <= 85) return { emoji: '🦁',  name: 'León',            status: '¡Eres una guerrera feroz!' };
+  if (pct <= 99) return { emoji: '🌟',  name: 'Superestrella',   status: '¡Casi lo lograste!' };
+  return               { emoji: '👑',  name: 'Reina Fitness',    status: '¡LEYENDA ABSOLUTA! 🏆' };
+}
+
+let lastPetEmoji = '';
+
+/* ============================================================
+   ACTUALIZAR DASHBOARD
+   ============================================================ */
+function updateDashboard() {
+  const done     = getDoneCount();
+  const evidence = getEvidenceCount();
+  const nojunk   = getNoJunkCount();
+  const streak   = getCurrentStreak();
+  const remaining = Math.max(0, (APP.config.days || 60) - done);
+  const pct       = getProgress();
+
+  // Stats
+  const el = (id) => document.getElementById(id);
+  if (el('stat-done'))      el('stat-done').textContent = done;
+  if (el('stat-remaining')) el('stat-remaining').textContent = remaining;
+  if (el('stat-streak'))    el('stat-streak').textContent = streak;
+  if (el('stat-evidence'))  el('stat-evidence').textContent = evidence;
+  if (el('stat-nojunk'))    el('stat-nojunk').textContent = nojunk;
+  if (el('dash-done'))      el('dash-done').textContent = done;
+
+  // Barras de progreso
+  const pctStr = pct + '%';
+  if (el('main-progress'))   el('main-progress').style.width = pctStr;
+  if (el('main-progress-2')) el('main-progress-2').style.width = pctStr;
+  if (el('pct-label'))       el('pct-label').textContent = pct + '% completado';
+  if (el('pct-label-2'))     el('pct-label-2').textContent = pctStr;
+  if (el('prog-sub-center')) el('prog-sub-center').textContent = done + ' / ' + (APP.config.days || 60) + ' ejercicios';
+  if (el('days-remaining-text')) el('days-remaining-text').textContent = remaining + ' ejercicios restantes para el premio 🎁';
+
+  // Progreso del premio
+  if (el('prize-progress')) el('prize-progress').style.width = pctStr;
+  if (el('prize-pct'))      el('prize-pct').textContent = pctStr;
+  if (el('prize-counter'))  el('prize-counter').textContent = done + ' / ' + (APP.config.days || 60) + ' ejercicios';
+
+  // Premio desbloqueado
+  if (pct >= 100) {
+    if (el('prize-locked'))   el('prize-locked').style.display = 'none';
+    if (el('prize-unlocked')) el('prize-unlocked').style.display = 'block';
+    const prizeCard = el('prize-card');
+    if (prizeCard) prizeCard.classList.add('unlocked');
+    if (el('prize-name-display')) el('prize-name-display').textContent = '🎁 ' + (APP.config.prize || 'Gran Premio');
+    launchConfetti();
+  } else {
+    if (el('prize-locked'))   el('prize-locked').style.display = 'block';
+    if (el('prize-unlocked')) el('prize-unlocked').style.display = 'none';
+  }
+
+  // Mascota
+  const pet = getPetInfo(pct);
+  const petEmoji = el('pet-emoji');
+  if (petEmoji) {
+    if (pet.emoji !== lastPetEmoji && lastPetEmoji !== '') {
+      petEmoji.classList.add('pet-evolve');
+      setTimeout(() => petEmoji.classList.remove('pet-evolve'), 600);
+    }
+    lastPetEmoji = pet.emoji;
+    petEmoji.textContent = pet.emoji;
+  }
+  if (el('pet-name'))   el('pet-name').textContent   = pet.name;
+  if (el('pet-status')) el('pet-status').textContent = pet.status;
+
+  // Título nav
+  if (el('nav-title')) el('nav-title').textContent = (APP.config.name || '🌸 Reto Fitness');
+
+  // Banner mensaje
+  updateMotivationalBanner();
+
+  // Chequear logros
+  checkAchievements();
+}
+
+/* ============================================================
+   BANNER MOTIVACIONAL (mensaje fijado del Juez Supremo)
+   ============================================================ */
+function updateMotivationalBanner() {
+  const msgs   = APP.messages || [];
+  const pinned = msgs.find(m => m.pinned);
+  const msg    = pinned || (msgs.length ? msgs[0] : null);
+  const el     = document.getElementById('moto-text');
+  if (el && msg) el.textContent = msg.text;
+  else if (el)   el.textContent = '¡Sigue adelante! Cada día cuenta 💪';
+}
+
+/* ============================================================
+   CALENDARIO
+   ============================================================ */
+function renderCalendar() {
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+
+  // Limpiar excepto cabeceras (7 días)
+  while (grid.children.length > 7) grid.removeChild(grid.lastChild);
+
+  const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('cal-month-label').textContent = monthNames[calMonth] + ' ' + calYear;
+
+  const firstDay = new Date(calYear, calMonth, 1);
+  let startDow = firstDay.getDay() - 1;
+  if (startDow < 0) startDow = 6;
+
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  for (let i = 0; i < startDow; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date    = new Date(calYear, calMonth, d);
+    const key     = date.toISOString().split('T')[0];
+    const dayData = APP.days[key];
+    const isToday2 = date.getTime() === today.getTime();
+
+    let cls = 'cal-day pending';
+    if (dayData && dayData.done) cls = 'cal-day done';
+    // No marcar como falla — los días sin ejercicio son descanso válido
+    if (isToday2) cls += ' today';
+
+    const el = document.createElement('div');
+    el.className = cls;
+    el.textContent = d;
+
+    // Dots de estado
+    const dotRow = document.createElement('div');
+    dotRow.className = 'dot-row';
+    if (dayData && dayData.evidence) {
+      const dot = document.createElement('div');
+      dot.className = 'cal-dot';
+      dot.style.background = 'var(--pink-deep)';
+      dotRow.appendChild(dot);
+    }
+    if (dayData && dayData.nojunk) {
+      const dot = document.createElement('div');
+      dot.className = 'cal-dot';
+      dot.style.background = 'var(--green-deep)';
+      dotRow.appendChild(dot);
+    }
+    el.appendChild(dotRow);
+    el.addEventListener('click', () => openDayModal(key));
+    grid.appendChild(el);
+  }
+
+  // Resumen semanal
+  renderWeeklySummary();
+}
+
+/* ─── Resumen semanal visual ─── */
+function renderWeeklySummary() {
+  const container = document.getElementById('weekly-summary');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const weeks = getWeeks();
+  if (!weeks.length) {
+    container.innerHTML = '<div style="color:var(--text-light);font-size:.85rem;">El reto aún no ha comenzado.</div>';
+    return;
+  }
+
+  const dayNames = ['L','M','X','J','V','S','D'];
+
+  weeks.slice(-6).forEach((week, wi) => {
+    const row = document.createElement('div');
+    row.className = 'week-summary-row';
+
+    const goalMet = week.exerciseDays >= 5;
+    const partialWeek = week.pastInChallengeDays < 7;
+
+    const label = document.createElement('span');
+    label.style.cssText = 'font-size:.65rem;color:var(--text-light);font-weight:700;min-width:48px;';
+    label.textContent = 'Semana ' + (wi + 1);
+    row.appendChild(label);
+
+    week.days.forEach((d, i) => {
+      const circle = document.createElement('div');
+      circle.className = 'week-circle';
+      if (!d.inChallenge) {
+        circle.style.opacity = '.3';
+        circle.className += ' rest';
+        circle.textContent = dayNames[i];
+      } else if (d.data && d.data.done) {
+        circle.className += ' done';
+        circle.textContent = '✓';
+        circle.title = 'Ejercicio completado';
+      } else {
+        circle.className += ' rest';
+        circle.textContent = dayNames[i];
+        circle.style.opacity = d.isPast ? '.5' : '.3';
+      }
+      row.appendChild(circle);
+    });
+
+    const goalBadge = document.createElement('span');
+    goalBadge.className = 'week-goal ' + (goalMet ? 'week-goal-ok' : (week.exerciseDays >= 3 ? 'week-goal-partial' : ''));
+    if (partialWeek) {
+      goalBadge.textContent = week.exerciseDays + '/5 ✏️';
+      goalBadge.title = 'Semana en progreso';
+    } else if (goalMet) {
+      goalBadge.textContent = '✅ ' + week.exerciseDays + '/5';
+    } else {
+      goalBadge.textContent = week.exerciseDays + '/5';
+    }
+    row.appendChild(goalBadge);
+
+    container.appendChild(row);
+  });
+}
+
+window.calPrev = function() {
+  calMonth--;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+};
+window.calNext = function() {
+  calMonth++;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+};
+
+/* ============================================================
+   MODAL DE DÍA
+   ============================================================ */
+window.openDayModal = function(dateKey) {
+  currentModalDate = dateKey;
+  const data  = APP.days[dateKey] || {};
+  const parts = dateKey.split('-');
+  const d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  document.getElementById('modal-day-title').textContent = '📅 ' + d.toLocaleDateString('es-ES', opts);
+  document.getElementById('md-done').checked     = !!data.done;
+  document.getElementById('md-evidence').checked = !!data.evidence;
+  document.getElementById('md-nojunk').checked   = !!data.nojunk;
+  document.getElementById('md-exercise').value   = data.exercise || '';
+  document.getElementById('md-minutes').value    = data.minutes  || '';
+  document.getElementById('md-notes').value      = data.notes    || '';
+  document.getElementById('day-modal').classList.add('open');
+};
+
+window.openTodayModal = function() {
+  const today = new Date().toISOString().split('T')[0];
+  openDayModal(today);
+};
+
+window.closeModal = function() {
+  document.getElementById('day-modal').classList.remove('open');
+  currentModalDate = null;
+};
+
+window.saveDay = async function() {
+  if (!currentModalDate) return;
+  const dayData = {
+    done:     document.getElementById('md-done').checked,
+    evidence: document.getElementById('md-evidence').checked,
+    nojunk:   document.getElementById('md-nojunk').checked,
+    exercise: document.getElementById('md-exercise').value.trim(),
+    minutes:  parseInt(document.getElementById('md-minutes').value) || 0,
+    notes:    document.getElementById('md-notes').value.trim(),
+    savedBy:  currentUser ? currentUser.email : 'unknown',
+    savedAt:  new Date().toISOString(),
+  };
+
+  // Actualizar estado local
+  APP.days[currentModalDate] = dayData;
+
+  closeModal();
+  showToast('✨ ¡Día guardado!');
+
+  // Guardar en Firestore (sincroniza con el otro dispositivo)
+  await saveToFirestore({ days: APP.days });
+};
+
+/* ============================================================
+   LOGROS (ACHIEVEMENTS)
+   ─────────────────────────────────────────
+   Todos los logros definidos con sus condiciones.
+   ============================================================ */
+const ACHIEVEMENTS_DEF = [
+  {
+    id: 'first_step', icon: '🌱', name: 'Primer Paso',
+    desc: 'Primer ejercicio registrado.',
+    quote: '',
+    check: (done) => done >= 1,
+  },
+  {
+    id: 'first_week', icon: '🏆', name: 'Primera Semana',
+    desc: 'Semana con 5 ejercicios completados.',
+    quote: '"Facilito para ti" 😄',
+    check: (done, streak, nojunk, weekDone) => weekDone >= 5,
+  },
+  {
+    id: 'streak_5', icon: '🔥', name: 'En Racha',
+    desc: '5 días seguidos de ejercicio.',
+    quote: '',
+    check: (done, streak) => streak >= 5,
+  },
+  {
+    id: 'warrior_week', icon: '⚔️', name: 'Guerrera',
+    desc: '6 ejercicios en una semana.',
+    quote: '"Wow, eres toda una guerrera." 💪',
+    check: (done, streak, nojunk, weekDone) => weekDone >= 6,
+  },
+  {
+    id: 'done_20', icon: '💪', name: 'Veterano',
+    desc: '20 ejercicios realizados.',
+    quote: '',
+    check: (done) => done >= 20,
+  },
+  {
+    id: 'done_30', icon: '🌈', name: 'Mitad del Camino',
+    desc: '30 ejercicios realizados.',
+    quote: '"No te rindas amor." 💕',
+    check: (done) => done >= 30,
+  },
+  {
+    id: 'done_50', icon: '🚀', name: 'Casi Terminas',
+    desc: '50 ejercicios realizados.',
+    quote: '',
+    check: (done) => done >= 50,
+  },
+  {
+    id: 'done_60', icon: '👑', name: 'You Did It',
+    desc: '60 ejercicios realizados.',
+    quote: '"Esa es mi chica." 🎉',
+    check: (done) => done >= 60,
+  },
+  {
+    id: 'nojunk_5', icon: '🥗', name: 'Semana Verde',
+    desc: '5 días sin comida chatarra.',
+    quote: '',
+    check: (done, streak, nojunk) => nojunk >= 5,
+  },
+  {
+    id: 'nojunk_10', icon: '🌟', name: 'Ser Fitness es lo Máximo',
+    desc: '10 días sin comida chatarra.',
+    quote: '',
+    check: (done, streak, nojunk) => nojunk >= 10,
+  },
+  {
+    id: 'nojunk_30', icon: '💎', name: 'Mes en Modo Leyenda',
+    desc: '30 días sin comida chatarra.',
+    quote: '"Ni yo lo lograría." 😂',
+    check: (done, streak, nojunk) => nojunk >= 30,
+  },
+  {
+    id: 'evidence_10', icon: '📸', name: 'Documentalista',
+    desc: '10 evidencias enviadas.',
+    quote: '',
+    check: (done, streak, nojunk, weekDone, evidence) => evidence >= 10,
+  },
+];
+
+function checkAchievements() {
+  const done     = getDoneCount();
+  const streak   = getCurrentStreak();
+  const nojunk   = getNoJunkCount();
+  const evidence = getEvidenceCount();
+
+  // Calcular el máximo de ejercicios en una semana
+  const weeks    = getWeeks();
+  const maxWeekDone = weeks.reduce((max, w) => Math.max(max, w.exerciseDays), 0);
+
+  const newUnlocks = [];
+  const prev = [...(APP.unlockedAchievements || [])];
+
+  ACHIEVEMENTS_DEF.forEach(ach => {
+    if (!prev.includes(ach.id) && ach.check(done, streak, nojunk, maxWeekDone, evidence)) {
+      if (!APP.unlockedAchievements) APP.unlockedAchievements = [];
+      APP.unlockedAchievements.push(ach.id);
+      newUnlocks.push(ach);
+    }
+  });
+
+  if (newUnlocks.length) {
+    // Guardar en Firestore
+    saveToFirestore({ unlockedAchievements: APP.unlockedAchievements });
+    // Mostrar popup del primer logro nuevo
+    showAchievementPopup(newUnlocks[0]);
+  }
+}
+
+function showAchievementPopup(ach) {
+  const popup = document.getElementById('achievement-popup');
+  if (!popup) return;
+  document.getElementById('ap-icon').textContent = ach.icon;
+  document.getElementById('ap-name').textContent = ach.name;
+  document.getElementById('ap-desc').textContent = ach.desc;
+  popup.style.display = 'block';
+  setTimeout(() => { popup.style.display = 'none'; }, 3500);
+}
+
+function renderAchievements() {
+  const grid = document.getElementById('achievements-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const unlocked = APP.unlockedAchievements || [];
+
+  ACHIEVEMENTS_DEF.forEach(ach => {
+    const isUnlocked = unlocked.includes(ach.id);
+    const el = document.createElement('div');
+    el.className = 'achievement' + (isUnlocked ? ' unlocked' : '');
+    el.innerHTML =
+      '<div class="ach-icon">' + ach.icon + '</div>' +
+      '<div class="ach-name">' + ach.name + '</div>' +
+      '<div class="ach-desc">' + ach.desc + '</div>' +
+      (ach.quote && isUnlocked ? '<div class="ach-quote">' + ach.quote + '</div>' : '') +
+      (isUnlocked ? '<div style="font-size:.6rem;color:var(--yellow-deep);margin-top:.25rem;font-weight:700;">✅ ¡Logrado!</div>' : '');
+    grid.appendChild(el);
+  });
+
+  const count = document.getElementById('ach-count');
+  if (count) count.textContent = unlocked.length + '/' + ACHIEVEMENTS_DEF.length;
+}
+
+/* ============================================================
+   MENSAJES DEL JUEZ SUPREMO
+   ============================================================ */
+function renderMessages() {
+  const container = document.getElementById('messages-list');
+  if (!container) return;
+  container.innerHTML = '';
+  const msgs = APP.messages || [];
+
+  if (!msgs.length) {
+    container.innerHTML = '<div style="font-family:var(--font-hand);font-size:1.1rem;color:var(--text-light);text-align:center;padding:2rem;">📭 Aún no hay mensajes. ¡El Juez Supremo escribirá pronto! 💌</div>';
+    return;
+  }
+
+  msgs.forEach(msg => {
+    const el = document.createElement('div');
+    el.className = 'msg-card' + (msg.pinned ? ' pinned' : '');
+    el.innerHTML =
+      '<span style="font-size:1.1rem;flex-shrink:0;">' + (msg.pinned ? '📌' : '💌') + '</span>' +
+      '<div class="msg-text">' + escHtml(msg.text) + '</div>' +
+      (isAdmin ?
+        '<div class="msg-actions">' +
+          '<button class="btn btn-sm btn-ghost" onclick="togglePinMessage(\'' + msg.id + '\')" title="' + (msg.pinned ? 'Quitar destacado' : 'Fijar como destacado') + '">' + (msg.pinned ? '📌' : '📍') + '</button>' +
+          '<button class="btn btn-sm btn-ghost" onclick="openEditMessage(\'' + msg.id + '\')">✏️</button>' +
+          '<button class="btn btn-sm btn-danger" onclick="deleteMessage(\'' + msg.id + '\')">🗑️</button>' +
+        '</div>'
+      : '');
+    container.appendChild(el);
+  });
+}
+
+window.addMessage = async function() {
+  if (!isAdmin) return;
+  const text = document.getElementById('new-msg-text').value.trim();
+  if (!text) return;
+  const id = 'msg_' + Date.now();
+  if (!APP.messages) APP.messages = [];
+  APP.messages.push({ id, text, pinned: false });
+  document.getElementById('new-msg-text').value = '';
+  await saveToFirestore({ messages: APP.messages });
+  showToast('💌 Nota agregada');
+};
+
+window.deleteMessage = async function(id) {
+  if (!isAdmin) return;
+  APP.messages = APP.messages.filter(m => m.id !== id);
+  await saveToFirestore({ messages: APP.messages });
+};
+
+window.togglePinMessage = async function(id) {
+  if (!isAdmin) return;
+  APP.messages.forEach(m => {
+    m.pinned = (m.id === id) ? !m.pinned : false;
+  });
+  await saveToFirestore({ messages: APP.messages });
+};
+
+window.openEditMessage = function(id) {
+  editingMsgId = id;
+  const msg = (APP.messages || []).find(m => m.id === id);
+  if (!msg) return;
+  document.getElementById('edit-msg-text').value = msg.text;
+  document.getElementById('msg-modal').classList.add('open');
+};
+
+window.closeMsgModal = function() {
+  document.getElementById('msg-modal').classList.remove('open');
+  editingMsgId = null;
+};
+
+window.saveEditedMessage = async function() {
+  const msg = (APP.messages || []).find(m => m.id === editingMsgId);
+  if (!msg) return;
+  msg.text = document.getElementById('edit-msg-text').value.trim();
+  closeMsgModal();
+  await saveToFirestore({ messages: APP.messages });
+  showToast('✏️ Nota actualizada');
+};
+
+/* ============================================================
+   GALERÍA
+   ─────────────────────────────────────────
+   NOTA: Las imágenes se guardan como base64 en Firestore.
+   Para imágenes grandes, considera usar Firebase Storage.
+   ============================================================ */
+window.uploadGalleryImage = function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    if (!APP.gallery) APP.gallery = [];
+    APP.gallery.push({ id: 'img_' + Date.now(), src: e.target.result, caption: '' });
+    await saveToFirestore({ gallery: APP.gallery });
+    showToast('🖼️ ¡Foto agregada a tu diario!');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+};
+
+window.deleteGalleryImage = async function(id) {
+  APP.gallery = (APP.gallery || []).filter(img => img.id !== id);
+  await saveToFirestore({ gallery: APP.gallery });
+  showToast('🗑️ Imagen eliminada');
+};
+
+function renderGallery() {
+  const grid     = document.getElementById('gallery-grid');
+  const emptyEl  = document.getElementById('gallery-empty');
+  if (!grid) return;
+
+  // Remover polaroids existentes (no el empty)
+  Array.from(grid.children).forEach(child => {
+    if (child.id !== 'gallery-empty') grid.removeChild(child);
+  });
+
+  const imgs = APP.gallery || [];
+  if (!imgs.length) {
+    if (emptyEl) emptyEl.style.display = 'block';
+    return;
+  }
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  imgs.forEach((img) => {
+    const polaroid = document.createElement('div');
+    polaroid.className = 'polaroid';
+    // Rotación aleatoria suave basada en el id
+    const rot = ((img.id.charCodeAt(img.id.length - 1) % 7) - 3) * 0.8;
+    polaroid.style.transform = 'rotate(' + rot + 'deg)';
+    polaroid.innerHTML =
+      '<img src="' + img.src + '" style="width:100%;height:140px;object-fit:cover;" onerror="this.src=\'data:image/svg+xml,<svg xmlns=\\\'http://www.w3.org/2000/svg\\\'/>\'" />' +
+      '<div class="polaroid-caption">✨ foto</div>' +
+      (isAdmin || true ?
+        '<button onclick="deleteGalleryImage(\'' + img.id + '\')" style="position:absolute;top:-8px;right:-8px;background:var(--pink-deep);border:none;color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.7rem;line-height:22px;text-align:center;font-weight:700;">✕</button>'
+      : '');
+    grid.appendChild(polaroid);
+  });
+}
+
+/* ============================================================
+   ESTADÍSTICAS
+   ============================================================ */
+function renderStats() {
+  const doneDays  = Object.values(APP.days).filter(d => d.done);
+  const totalMin  = doneDays.reduce((s, d) => s + (d.minutes || 0), 0);
+  const avgMin    = doneDays.length ? Math.round(totalMin / doneDays.length) : 0;
+  const noEvidence = doneDays.filter(d => !d.evidence).length;
+  const junkDays  = Object.values(APP.days).filter(d => !d.nojunk && d.done).length;
+  const nojunkTotal = getNoJunkCount();
+
+  const el = (id) => document.getElementById(id);
+  if (el('st-avg-min'))     el('st-avg-min').textContent     = avgMin;
+  if (el('st-total-min'))   el('st-total-min').textContent   = totalMin;
+  if (el('st-best-streak')) el('st-best-streak').textContent = getBestStreak();
+  if (el('st-no-ev'))       el('st-no-ev').textContent       = noEvidence;
+  if (el('st-junk'))        el('st-junk').textContent        = junkDays;
+  if (el('st-nojunk-count')) el('st-nojunk-count').textContent = nojunkTotal;
+
+  // Historial
+  const hist = document.getElementById('history-list');
+  if (!hist) return;
+  const sortedKeys = Object.keys(APP.days).sort().reverse().slice(0, 12);
+  if (!sortedKeys.length) {
+    hist.innerHTML = '<div style="color:var(--text-light);font-size:.85rem;text-align:center;padding:1rem;">Aún no hay registros. ¡Empieza hoy! 🌟</div>';
+    return;
+  }
+  hist.innerHTML = sortedKeys.map(key => {
+    const d = APP.days[key];
+    const [y, m, dd] = key.split('-');
+    const dateStr = dd + '/' + m + '/' + y;
+    const icons = (d.done ? '✅' : '⬜') + ' ' + (d.evidence ? '📸' : '　') + ' ' + (d.nojunk ? '🥗' : '　');
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem .25rem;border-bottom:1px dashed var(--border-soft);">' +
+      '<span style="color:var(--text-soft);font-size:.82rem;">' + dateStr + '</span>' +
+      '<span style="font-size:.85rem;">' + icons + '</span>' +
+      '<span style="color:var(--text-light);font-size:.78rem;">' + (d.minutes || 0) + ' min</span>' +
+      '<span style="color:var(--text-light);font-size:.75rem;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escHtml(d.exercise || '—') + '</span>' +
+      '</div>';
+  }).join('');
+}
+
+/* ============================================================
+   CONFIGURACIÓN
+   ============================================================ */
+function loadConfig() {
+  const el = (id) => document.getElementById(id);
+  if (el('cfg-name'))  el('cfg-name').value  = APP.config.name || '';
+  if (el('cfg-prize')) el('cfg-prize').value = APP.config.prize || '';
+  if (el('cfg-start')) el('cfg-start').value = APP.config.startDate || '';
+  if (el('cfg-rules')) el('cfg-rules').value = APP.config.rules || '';
+}
+
+window.saveConfig = async function() {
+  if (!isAdmin) return;
+  APP.config.name      = document.getElementById('cfg-name').value;
+  APP.config.prize     = document.getElementById('cfg-prize').value;
+  APP.config.startDate = document.getElementById('cfg-start').value;
+  APP.config.rules     = document.getElementById('cfg-rules').value;
+  await saveToFirestore({ config: APP.config });
+  showToast('⚙️ Configuración guardada');
+  updateDashboard();
+};
+
+/* ============================================================
+   REINICIO DEL RETO
+   ============================================================ */
+window.confirmReset = function() {
+  document.getElementById('reset-modal').classList.add('open');
+};
+
+window.resetChallenge = async function() {
+  if (!isAdmin) return;
+  APP.days = {};
+  APP.unlockedAchievements = [];
+  document.getElementById('reset-modal').classList.remove('open');
+  await saveToFirestore({ days: {}, unlockedAchievements: [] });
+  showToast('🔄 Reto reiniciado');
+};
+
+/* ============================================================
+   CONFETI — ANIMACIÓN DEL PREMIO FINAL
+   ============================================================ */
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  if (!container || container.childElementCount > 0) return;
+  const emojis  = ['🎉','🌟','💛','🌸','💕','✨','🏆','🎊'];
+  const colors  = ['var(--blue)','var(--pink)','var(--yellow)','var(--green)','var(--teal)','var(--lavender)'];
+
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    const useEmoji = Math.random() > 0.5;
+    if (useEmoji) {
+      piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      piece.style.cssText =
+        'position:absolute;left:' + (Math.random()*100) + '%;top:-30px;' +
+        'font-size:' + (1 + Math.random()) + 'rem;' +
+        'animation:confettiFall ' + (2 + Math.random()*3) + 's linear ' + (Math.random()*2) + 's infinite;' +
+        'pointer-events:none;';
+    } else {
+      piece.style.cssText =
+        'position:absolute;left:' + (Math.random()*100) + '%;top:-10px;' +
+        'width:' + (6 + Math.random()*6) + 'px;height:' + (6 + Math.random()*6) + 'px;' +
+        'background:' + colors[Math.floor(Math.random()*colors.length)] + ';' +
+        'border-radius:' + (Math.random()>0.5 ? '50%' : '2px') + ';' +
+        'animation:confettiFall ' + (2 + Math.random()*3) + 's linear ' + (Math.random()*2) + 's infinite;' +
+        'opacity:.8;pointer-events:none;';
+    }
+    container.appendChild(piece);
+  }
+
+  if (!document.getElementById('confetti-style')) {
+    const style = document.createElement('style');
+    style.id = 'confetti-style';
+    style.textContent = '@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(105vh) rotate(720deg);opacity:0;}}';
+    document.head.appendChild(style);
+  }
+}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+function escHtml(text) {
+  const d = document.createElement('div');
+  d.textContent = text;
+  return d.innerHTML;
+}
+
+/* ============================================================
+   CENTRO DE SEGUIMIENTO DE LA CAMPEONA — FUNCIONES ADMIN
+   ============================================================ */
+
+let trCalYear  = new Date().getFullYear();
+let trCalMonth = new Date().getMonth();
+
+function renderTracker() {
+  if (!isAdmin) return;
+
+  const done     = getDoneCount();
+  const evidence = getEvidenceCount();
+  const nojunk   = getNoJunkCount();
+  const streak   = getCurrentStreak();
+  const pct      = getProgress();
+  const total    = APP.config.days || 60;
+  const weeks    = getWeeks();
+  const weeksOk  = weeks.filter(w => w.exerciseDays >= 5 && w.pastInChallengeDays >= 7).length;
+
+  const el = (id) => document.getElementById(id);
+  if (el('tr-done'))      el('tr-done').textContent  = done;
+  if (el('tr-pct'))       el('tr-pct').textContent   = pct + '%';
+  if (el('tr-evidence'))  el('tr-evidence').textContent = evidence;
+  if (el('tr-nojunk'))    el('tr-nojunk').textContent = nojunk;
+  if (el('tr-streak'))    el('tr-streak').textContent = streak;
+  if (el('tr-weeks'))     el('tr-weeks').textContent  = weeksOk;
+
+  if (el('tr-pct-bar'))       el('tr-pct-bar').textContent      = pct + '%';
+  if (el('tr-progress-bar'))  el('tr-progress-bar').style.width = pct + '%';
+  if (el('tr-bar-label'))     el('tr-bar-label').textContent    = done + ' / ' + total + ' ejercicios';
+
+  // Mascota
+  const pet = getPetInfo(pct);
+  if (el('tr-pet-emoji'))  el('tr-pet-emoji').textContent  = pet.emoji;
+  if (el('tr-pet-name'))   el('tr-pet-name').textContent   = pet.name;
+  if (el('tr-pet-status')) el('tr-pet-status').textContent = pet.status;
+
+  // Barra de progreso de la mascota hacia siguiente evolución
+  const petThresholds = [0,10,25,40,55,70,85,99,100];
+  let petBarPct = 0;
+  for (let i = 0; i < petThresholds.length - 1; i++) {
+    if (pct >= petThresholds[i] && pct < petThresholds[i+1]) {
+      const range = petThresholds[i+1] - petThresholds[i];
+      petBarPct = Math.round(((pct - petThresholds[i]) / range) * 100);
+      break;
+    }
+  }
+  if (pct >= 100) petBarPct = 100;
+  if (el('tr-pet-bar')) el('tr-pet-bar').style.width = petBarPct + '%';
+
+  // Próxima evolución
+  const nextPets = [
+    {at:10,name:'Pollito 🐣'},{at:25,name:'Patito 🐥'},{at:40,name:'Pajarito 🐦'},
+    {at:55,name:'Loro 🦜'},{at:70,name:'Águila 🦅'},{at:85,name:'León 🦁'},
+    {at:99,name:'Superestrella 🌟'},{at:100,name:'Reina Fitness 👑'}
+  ];
+  const next = nextPets.find(n => pct < n.at);
+  if (el('tr-pet-next'))
+    el('tr-pet-next').textContent = next
+      ? 'Próxima evolución: ' + next.name + ' al ' + next.at + '%'
+      : '¡Evolución máxima alcanzada! 👑';
+
+  // Calendario
+  renderTrackerCalendar();
+
+  // Historial
+  renderTrackerHistory();
+
+  // Logros
+  renderTrackerAchievements();
+
+  // Mensajes
+  renderTrackerMessages();
+
+  // Show/hide add message card
+  if (el('tr-add-msg-card')) el('tr-add-msg-card').style.display = '';
+}
+
+function renderTrackerCalendar() {
+  const grid = document.getElementById('tr-cal-grid');
+  if (!grid) return;
+
+  while (grid.children.length > 7) grid.removeChild(grid.lastChild);
+
+  const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const label = document.getElementById('tr-cal-month-label');
+  if (label) label.textContent = monthNames[trCalMonth] + ' ' + trCalYear;
+
+  const firstDay = new Date(trCalYear, trCalMonth, 1);
+  let startDow = firstDay.getDay() - 1;
+  if (startDow < 0) startDow = 6;
+
+  const daysInMonth = new Date(trCalYear, trCalMonth + 1, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  for (let i = 0; i < startDow; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day-ro empty';
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date    = new Date(trCalYear, trCalMonth, d);
+    const key     = date.toISOString().split('T')[0];
+    const dayData = APP.days[key];
+    const isToday2 = date.getTime() === today.getTime();
+
+    const el = document.createElement('div');
+    let cls = 'cal-day-ro';
+    if (dayData && dayData.done) cls += ' done';
+    if (isToday2) cls += ' today';
+    el.className = cls;
+    el.textContent = d;
+
+    // Dots
+    const dotRow = document.createElement('div');
+    dotRow.className = 'dot-row';
+    if (dayData && dayData.evidence) {
+      const dot = document.createElement('div');
+      dot.className = 'cal-dot';dot.style.background = 'var(--pink-deep)';dotRow.appendChild(dot);
+    }
+    if (dayData && dayData.nojunk) {
+      const dot = document.createElement('div');
+      dot.className = 'cal-dot';dot.style.background = 'var(--green-deep)';dotRow.appendChild(dot);
+    }
+    if (dayData && dayData.notes) {
+      const dot = document.createElement('div');
+      dot.className = 'cal-dot';dot.style.background = 'var(--blue-deep)';dotRow.appendChild(dot);
+    }
+    el.appendChild(dotRow);
+
+    // Tooltip con comentario
+    if (dayData && dayData.notes) {
+      const tip = document.createElement('div');
+      tip.className = 'day-tooltip';
+      tip.textContent = dayData.notes;
+      el.appendChild(tip);
+    }
+
+    grid.appendChild(el);
+  }
+}
+
+function renderTrackerHistory() {
+  const container = document.getElementById('tr-history-list');
+  if (!container) return;
+
+  const sortedKeys = Object.keys(APP.days).sort().reverse();
+  if (!sortedKeys.length) {
+    container.innerHTML = '<div style="color:var(--text-light);font-size:.85rem;text-align:center;padding:1.5rem;">Aún no hay registros. 🌟</div>';
+    return;
+  }
+
+  const rows = sortedKeys.map(key => {
+    const d = APP.days[key];
+    const [y, m, dd] = key.split('-');
+    const dateStr = dd + '/' + m + '/' + y;
+    return '<tr>' +
+      '<td style="white-space:nowrap;">' + dateStr + '</td>' +
+      '<td>' + escHtml(d.exercise || '—') + '</td>' +
+      '<td style="text-align:center;">' + (d.minutes || 0) + ' min</td>' +
+      '<td style="text-align:center;">' + (d.evidence ? '📸' : '—') + '</td>' +
+      '<td style="text-align:center;">' + (d.nojunk ? '🥗' : '—') + '</td>' +
+      '<td>' + (d.notes ? '<span style="font-size:.72rem;color:var(--text-light);max-width:100px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + escHtml(d.notes) + '">' + escHtml(d.notes) + '</span>' : '—') + '</td>' +
+      '</tr>';
+  }).join('');
+
+  container.innerHTML =
+    '<table class="tracker-table">' +
+    '<thead><tr><th>Fecha</th><th>Ejercicio</th><th>Mins</th><th>📸</th><th>🥗</th><th>Nota</th></tr></thead>' +
+    '<tbody>' + rows + '</tbody>' +
+    '</table>';
+}
+
+function renderTrackerAchievements() {
+  const grid = document.getElementById('tr-ach-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  const unlocked = APP.unlockedAchievements || [];
+  ACHIEVEMENTS_DEF.forEach(ach => {
+    const got = unlocked.includes(ach.id);
+    const el  = document.createElement('div');
+    el.className = 'tracker-ach' + (got ? ' got' : '');
+    el.innerHTML =
+      '<div class="ta-icon">' + ach.icon + '</div>' +
+      '<div class="ta-name">' + ach.name + '</div>' +
+      '<div class="ta-badge">' + (got ? '✅ Logrado' : '🔒 Pendiente') + '</div>';
+    grid.appendChild(el);
+  });
+
+  const count = document.getElementById('tr-ach-count');
+  if (count) count.textContent = unlocked.length + '/' + ACHIEVEMENTS_DEF.length;
+}
+
+function renderTrackerMessages() {
+  const container = document.getElementById('tr-messages-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const msgs = APP.messages || [];
+  if (!msgs.length) {
+    container.innerHTML = '<div style="color:var(--text-light);font-size:.85rem;text-align:center;padding:1.5rem;font-family:var(--font-hand);">📭 Aún no has enviado mensajes.</div>';
+    return;
+  }
+
+  msgs.forEach(msg => {
+    const el = document.createElement('div');
+    el.className = 'tracker-msg-item' + (msg.pinned ? ' pinned' : '');
+    el.innerHTML =
+      '<span style="font-size:1.1rem;flex-shrink:0;">' + (msg.pinned ? '📌' : '💌') + '</span>' +
+      '<div style="flex:1;font-size:.88rem;color:var(--text);line-height:1.5;">' + escHtml(msg.text) + '</div>' +
+      '<div style="display:flex;gap:.35rem;flex-shrink:0;">' +
+        '<button class="btn btn-sm btn-ghost" onclick="togglePinMessage(\'' + msg.id + '\')" title="' + (msg.pinned ? 'Quitar' : 'Fijar') + '">' + (msg.pinned ? '📍' : '📌') + '</button>' +
+        '<button class="btn btn-sm btn-ghost" onclick="openEditMessage(\'' + msg.id + '\')">✏️</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="deleteMessage(\'' + msg.id + '\')">🗑️</button>' +
+      '</div>';
+    container.appendChild(el);
+  });
+}
+
+window.addMessageFromTracker = async function() {
+  if (!isAdmin) return;
+  const text = document.getElementById('tr-new-msg').value.trim();
+  if (!text) return;
+  const id = 'msg_' + Date.now();
+  if (!APP.messages) APP.messages = [];
+  APP.messages.push({ id, text, pinned: false });
+  document.getElementById('tr-new-msg').value = '';
+  await saveToFirestore({ messages: APP.messages });
+  showToast('💌 Nota enviada');
+  renderTrackerMessages();
+};
+
+window.trCalPrev = function() {
+  trCalMonth--;
+  if (trCalMonth < 0) { trCalMonth = 11; trCalYear--; }
+  renderTrackerCalendar();
+};
+window.trCalNext = function() {
+  trCalMonth++;
+  if (trCalMonth > 11) { trCalMonth = 0; trCalYear++; }
+  renderTrackerCalendar();
+};
+
+
+function refreshAll() {
+  updateDashboard();
+  const active = document.querySelector('.section.active');
+  if (!active) return;
+  const id = active.id.replace('section-', '');
+  if (id === 'calendar')     renderCalendar();
+  if (id === 'achievements') renderAchievements();
+  if (id === 'messages')     renderMessages();
+  if (id === 'gallery')      renderGallery();
+  if (id === 'stats')        renderStats();
+  if (id === 'settings')     loadConfig();
+  if (id === 'tracker')      renderTracker();
+}
+
+/* ============================================================
+   INICIALIZACIÓN
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  // Cerrar modales al hacer clic fuera
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+        currentModalDate = null;
+        editingMsgId     = null;
+      }
+    });
+  });
+
+  // El loading se oculta cuando Firebase responde en onAuthStateChanged
+  // Por si Firebase no responde en 5s, ocultar loading igualmente
+  setTimeout(() => {
+    const loading = document.getElementById('loading-overlay');
+    if (loading && loading.style.display !== 'none') {
+      loading.style.display = 'none';
+      document.getElementById('auth-screen').style.display = 'flex';
+    }
+  }, 5000);
+});
+
+/* ─── Exponer funciones globales necesarias para HTML ─── */
+window.openTodayModal    = window.openTodayModal;
+window.openDayModal      = window.openDayModal;
+window.addMessage        = window.addMessage;
+window.deleteMessage     = window.deleteMessage;
+window.togglePinMessage  = window.togglePinMessage;
+window.openEditMessage   = window.openEditMessage;
+window.closeMsgModal     = window.closeMsgModal;
+window.saveEditedMessage = window.saveEditedMessage;
+window.uploadGalleryImage = window.uploadGalleryImage;
+window.deleteGalleryImage = window.deleteGalleryImage;
+window.calPrev           = window.calPrev;
+window.calNext           = window.calNext;
+
+</script>
+
+<!-- ============================================================
+     INSTRUCCIONES DE DESPLIEGUE EN GITHUB PAGES
+     ══════════════════════════════════════════════════════════════
+     1. Crea un repositorio en GitHub
+     2. Sube este archivo como "index.html" en la raíz del repo
+     3. Ve a Settings → Pages → Source: Deploy from a branch
+     4. Elige la rama "main" y carpeta "/ (root)"
+     5. GitHub Pages publicará tu app en https://tuusuario.github.io/tu-repo/
+
+     REQUISITOS PREVIOS:
+     - Configura Firebase con tus credenciales (ver sección CONFIGURACIÓN FIREBASE)
+     - Crea los usuarios en Firebase Authentication
+     - Activa Firestore Database
+     - Configura las reglas de seguridad de Firestore
+
+     AGREGAR USUARIOS:
+     - Ve a Firebase Console → Authentication → Users → Add user
+     - El admin debe tener el correo que pusiste en ADMIN_EMAIL
+     - La participante puede registrarse directamente en la app
+     ============================================================ -->
+</body>
+</html>
